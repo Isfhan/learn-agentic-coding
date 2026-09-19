@@ -4,6 +4,8 @@
 
 We'll go from *"I use Tab + Chat"* to *"I configure agents, rules, skills, hooks, MCP servers, and plugins in Cursor 3.0."*
 
+> **Heads-up (September 2026):** Cursor is now part of SpaceX — the $60B acquisition of Anysphere (Cursor's maker) closed on Aug 14–15, 2026, and Cursor operates under the SpaceXAI division. Your workflow is unchanged.
+
 ---
 
 ## 🎯 What you'll learn
@@ -134,9 +136,8 @@ We'll build more in [Step 11 · Hooks & Automation](./11-hooks-automation.md).
 
 Cursor ships built-in subagents (names may vary slightly by version):
 - **explore** — searches and analyzes codebases (read-only, safe)
-- **shell** — runs shell command sequences
-- **generalPurpose** — full-power sub-agent for complex tasks
-- **browser-use** — controls a browser via MCP
+- **bash** — runs shell command sequences
+- **browser** — controls a browser via MCP tools
 
 You invoke them by asking the agent to use them, e.g., *"Use the explore subagent to find every place we call `/api/users` across frontend + backend, then summarize."*
 
@@ -145,6 +146,8 @@ You invoke them by asking the agent to use them, e.g., *"Use the explore subagen
 **Worktrees:** Use `/worktree` for isolated git branches per agent task, or `/best-of-n` to run the same task across multiple models and compare outcomes.
 
 **Why this is huge:** the subagent has its *own* context window. Its messy exploration doesn't pollute your main session.
+
+**Review:** Bugbot reviews pull requests and can push fix commits; on Enterprise plans, **Cursor Blame** extends git blame with AI attribution so you can see which lines came from agents versus humans.
 
 More in [Step 12 · Subagents & Orchestration](./12-subagents-orchestration.md).
 

@@ -8,7 +8,7 @@ Closed tools are convenient. Open-source tools give you **privacy, portability, 
 
 ## 🎯 What you'll learn
 
-- The four flagship OSS coding agents: **Aider, Cline, Continue, Qwen Code**.
+- The five flagship OSS coding agents: **Aider, Cline, Continue, Qwen Code, OpenCode**.
 - When to reach for OSS vs. a commercial tool.
 - How to run an agent fully **local** (no cloud) with Ollama + Qwen.
 - A big picture of "agent internals" you'll reuse in Step 16.
@@ -20,12 +20,14 @@ Closed tools are convenient. Open-source tools give you **privacy, portability, 
 | Tool | Shape | Vibe |
 |------|-------|------|
 | **Aider** | CLI | Unix-philosophy. Git-native. Token-efficient. |
-| **Cline** | VS Code extension | Autonomous with step approval. Polished UI. |
+| **Cline** | VS Code + JetBrains (+ CLI) | Autonomous with step approval. Polished UI. |
 | **Continue** | VS Code + JetBrains | Most configurable. Great autocomplete + chat. |
 | **Qwen Code** | CLI | Alibaba's open-source agent. Runs massive local models. |
 | **OpenCode** | CLI | Model-agnostic (bring-your-own-model). Skills, hooks, MCP, subagents. Fast-growing community. |
 
 All are **free** — you pay only for LLM tokens (or zero if you self-host).
+
+Two newer 2026 entrants are also worth knowing: **Grok Build** (xAI's plan-then-execute agent, open-sourced in July 2026) and **Kimi Code** (Moonshot's MIT-licensed terminal agent).
 
 ---
 
@@ -45,15 +47,15 @@ aider
 **Killer workflow:**
 ```bash
 # Use Claude for the plan, a fast model for edits
-aider --architect --editor-model openai/gpt-5.4-mini --model anthropic/claude-sonnet-5
+aider --architect --editor-model openai/gpt-5.6-luna --model anthropic/claude-sonnet-5
 ```
 "Architect mode" lets a strong reasoning model plan, while a faster/cheaper model does the mechanical edits.
 
 ---
 
-## 2. Cline — the autonomous VS Code extension
+## 2. Cline — the autonomous IDE agent
 
-- Install from the VS Code marketplace.
+- Install from the VS Code or JetBrains marketplace — or run the CLI with `npm i -g cline`.
 - Shows every step (read this file, run this command, edit this) and asks approval.
 - Great for regulated environments needing audit trails.
 - Supports many model providers; also supports **Plan vs. Act modes**.
@@ -77,9 +79,9 @@ models:
     provider: anthropic
     model: claude-sonnet-5
     roles: [chat, edit]
-  - name: Qwen 2.5 Coder
+  - name: Qwen3.8
     provider: ollama
-    model: qwen3-coder:30b
+    model: qwen3.8:27b
     roles: [autocomplete]
 contextProviders:
   - name: codebase
@@ -90,7 +92,7 @@ contextProviders:
 
 ## 4. Qwen Code — open, powerful, self-hostable
 
-Alibaba's answer to Claude Code. Open source under a permissive license; pair with the Qwen3-Coder family (up to 480B params).
+Alibaba's answer to Claude Code. Open source under a permissive license; pair with the open-weight Qwen3.8-Coder family.
 
 ```bash
 npm i -g @qwen-code/qwen-code
@@ -106,7 +108,7 @@ Why it's exciting:
 
 ## 4.5. OpenCode — the model-agnostic terminal agent
 
-OpenCode is a terminal-first agent that is deliberately **model-agnostic** (bring-your-own-model): point it at any Anthropic, OpenAI, Gemini, or local model and it works. It supports the same stack this roadmap teaches — **MCP**, **skills**, **hooks**, **subagents** — and has one of the largest OSS communities in the space (200k+ GitHub stars, 950+ contributors as of September 2026). Note the project changed hands (now `anomalyco/opencode`) and Anthropic blocked its Claude OAuth flow in Jan 2026 (removed Feb 2026), so bring your own API keys for Claude models.
+OpenCode is a terminal-first agent that is deliberately **model-agnostic** (bring-your-own-model): point it at any Anthropic, OpenAI, Gemini, or local model and it works. It supports the same stack this roadmap teaches — **MCP**, **skills**, **hooks**, **subagents** — and has one of the largest OSS communities in the space (200k+ GitHub stars, 950+ contributors as of September 2026). Note the project changed hands (now `anomalyco/opencode`) and Anthropic blocked third-party Claude OAuth use in early 2026, so bring your own API keys for Claude models.
 
 ```bash
 npm install -g opencode-ai
@@ -129,10 +131,10 @@ A fun exercise that'll make you popular at work:
 ```bash
 # 1. Install Ollama: https://ollama.com
 # 2. Pull a coding model
-ollama pull qwen3-coder:30b  # size varies; check Ollama docs for your hardware
+ollama pull qwen3.8:27b  # size varies; check Ollama docs for your hardware
 
 # 3. Point Aider at it
-aider --model ollama/qwen3-coder:30b --no-auto-commits
+aider --model ollama/qwen3.8:27b --no-auto-commits
 ```
 
 Now you have a coding agent running **completely offline**. No API keys, no data leaving your machine.
@@ -196,7 +198,7 @@ Pick an OSS agent and **read its main loop file**. Aider's is in `aider/coders/b
 
 ## 📚 Read
 
-- 📘 [**Aider** (GitHub)](https://github.com/paul-gauthier/aider)
+- 📘 [**Aider** (GitHub)](https://github.com/Aider-AI/aider)
 - 📘 [**Cline** (GitHub)](https://github.com/cline/cline)
 - 📘 [**Continue** (GitHub)](https://github.com/continuedev/continue)
 - 📘 [**Qwen Code** (GitHub)](https://github.com/QwenLM/qwen-code)
@@ -210,7 +212,7 @@ Pick an OSS agent and **read its main loop file**. Aider's is in `aider/coders/b
 
 1. Install **Aider** and give it a real task on one of your projects.
 2. Pick one OSS agent repo (Aider, Cline, or Continue). Open its main file on GitHub. Read the agent loop. Can you map it to the pseudocode above?
-3. Bonus: install **Ollama**, pull `qwen3-coder:30b`, and run Aider fully offline on a toy task.
+3. Bonus: install **Ollama**, pull `qwen3.8:27b`, and run Aider fully offline on a toy task.
 4. Log:
    - What surprised you about the source code?
    - Which OSS tool would you bring to a privacy-sensitive job?

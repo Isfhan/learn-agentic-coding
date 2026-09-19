@@ -2,7 +2,7 @@
 
 > **⏱️ Time:** ~20 hours of this roadmap · **Track:** Tier 2 (adjacent) · **Start:** Step 00
 
-The WEF projects AI/ML specialists as the **fastest-growing job by 2027** (~1M new jobs, +40%). This roadmap teaches the *applied, deployment-side* of that role: running models and agents in production. It deliberately does **not** teach model training, deep math, or statistics — those need additional learning (flagged below).
+The WEF projects AI/ML specialists among the **fastest-growing jobs by 2030**. This roadmap teaches the *applied, deployment-side* of that role: running models and agents in production. It deliberately does **not** teach model training, deep math, or statistics — those need additional learning (flagged below).
 
 ---
 
@@ -20,7 +20,7 @@ If your target is pure model training, use this page as a *supplement*, not the 
 
 | Signal | Number |
 |---|---|
-| Growth | Fastest-growing job category by 2027 (WEF), +40% (~1M jobs) |
+| Growth | Among the fastest-growing job categories to 2030 (WEF) |
 | Mid-level US salary | $140K–$170K |
 | Senior | $200K+ at well-funded companies |
 | Entry path | Strong Python + ML fundamentals; applied/agent skills are the differentiator |
@@ -51,7 +51,7 @@ Sources: WEF Future of Jobs, LinkedIn/Indeed salary data (Sep 2026).
 
 1. Do the [main capstone](../capstone/public-agent/README.md).
 2. Add the MLOps layer: containerize the agent, add tracing, write a monitoring runbook.
-3. Optional stretch: serve a small open-weight model (Qwen3-Coder via Ollama/vLLM — see [Step 06](../steps/06-open-source-tools.md)) and route the agent to it for cheap tasks. Post the architecture publicly.
+3. Optional stretch: serve a small open-weight model (Qwen3.8-Coder via Ollama/vLLM — see [Step 06](../steps/06-open-source-tools.md)) and route the agent to it for cheap tasks. Post the architecture publicly.
 
 ---
 

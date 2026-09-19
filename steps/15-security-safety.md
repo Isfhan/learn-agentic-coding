@@ -143,16 +143,16 @@ Same ranking applies to skills/plugins you install.
 
 ## 7. OWASP for LLMs (the official checklist)
 
-OWASP maintains a **Top 10 for LLM Applications** (2025 v2.0). Read it top-to-bottom. Notable ones:
+OWASP maintains a **Top 10 for LLM Applications** (2026 edition, published August 2026). Read it top-to-bottom. Notable ones:
 
-- **LLM01: Prompt Injection**
-- **LLM02: Sensitive Information Disclosure**
-- **LLM03: Supply Chain**
-- **LLM06: Excessive Agency** ← this one is literally "your agent has too many tools with too much power"
-- **LLM07: System Prompt Leakage** ← new in 2025; never assume your system prompt stays secret
-- **LLM08: Vector and Embedding Weaknesses**
+- **LLM01:2026 Prompt Injection**
+- **LLM02:2026 Sensitive Information Disclosure**
+- **LLM03:2026 Excessive Agency** ← this one is literally "your agent has too many tools with too much power"
+- **LLM04:2026 Supply Chain**
+- **LLM08:2026 Hidden Context Exposure** ← renamed from "System Prompt Leakage" (2025); never assume your system prompt stays secret
+- **LLM09:2026 Vector and Embedding Weaknesses**
 
-Bookmark: **[owasp.org/www-project-top-10-for-large-language-model-applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)**
+Bookmark: **[genai.owasp.org/llm-top-10](https://genai.owasp.org/llm-top-10/)**
 
 ---
 
@@ -164,7 +164,7 @@ Bookmark: **[owasp.org/www-project-top-10-for-large-language-model-applications]
 
 ## 📚 Read
 
-- 📘 [**OWASP Top 10 for LLM Applications**](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — required.
+- 📘 [**OWASP Top 10 for LLM Applications**](https://genai.owasp.org/llm-top-10/) — required.
 - 📄 [**Simon Willison — "Prompt injection"** tag feed](https://simonwillison.net/tags/prompt-injection/) — years of great posts.
 - 📄 [**"The dual LLM pattern"** (Willison)](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) — a design pattern for safer agents.
 - 📄 [**Anthropic — Agent safety**](https://www.anthropic.com/research)

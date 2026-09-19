@@ -47,16 +47,16 @@ Result: the parent stays focused, and the child can dive deep without polluting.
 
 ## 2. Built-in subagents (2026)
 
-Both Cursor and Claude Code ship these (September 2026):
+Cursor and Claude Code both ship built-in subagents (September 2026); names and coverage differ slightly by tool:
 
 | Subagent | What it's for | Mode |
 |----------|---------------|------|
 | **explore** | Find files, read code, summarize architecture | read-only |
-| **shell** / **bash** | Execute a shell command series | write-capable |
+| **bash** | Execute a shell command series | write-capable |
 | **generalPurpose** | Full-power sub-agent for multi-step tasks | write-capable |
-| **browser-use** | Navigate web pages, fill forms, test UIs | via MCP |
+| **browser** | Navigate web pages, fill forms, test UIs | via MCP |
 
-> **Custom subagents:** You can also define your own in `.cursor/agents/` (Cursor) with custom prompts, models, and tool access. Names like `postgres-migrator` or `reviewer` in recipes below refer to *custom* subagents you define — not built-ins.
+> **Custom subagents:** You can also define your own in `.cursor/agents/` (Cursor) or `.claude/agents/` (Claude Code) with custom prompts, models, and tool access. Names like `postgres-migrator` or `reviewer` in recipes below refer to *custom* subagents you define — not built-ins.
 
 ### How to invoke
 
@@ -199,7 +199,7 @@ Each subagent is a **new LLM conversation** with its own system prompt, rules, a
 ## 📚 Read
 
 - 📘 [**Cursor docs — Subagents**](https://cursor.com/docs/subagents)
-- 📘 [**Anthropic — Multi-agent research**](https://www.anthropic.com/research/multi-agent-research-system) — legendary read.
+- 📘 [**Anthropic — Multi-agent research**](https://www.anthropic.com/engineering/multi-agent-research-system) — legendary read.
 - 📘 [**LangGraph — multi-agent patterns**](https://langchain-ai.github.io/langgraph/concepts/multi_agent/) — cross-framework patterns, applicable beyond LangGraph.
 
 ---
@@ -210,7 +210,7 @@ Pick a real project. Run these three experiments:
 
 1. **Router:** Ask your main agent to use the `explore` subagent to map the codebase, then the `generalPurpose` subagent to add a new feature based on the map. Observe which context the *main* agent ends up carrying.
 2. **Swarm:** In a multi-package monorepo (or just a repo with multiple subfolders), ask: *"For each top-level folder in `packages/`, spawn an explore subagent in parallel to list its exports. Then aggregate into one table."*
-3. **Pipeline:** Build a custom pipeline: *"Use explore to survey → generalPurpose to code → browser-use to test → skills-based reviewer for the PR body."*
+3. **Pipeline:** Build a custom pipeline: *"Use explore to survey → generalPurpose to code → browser to test → skills-based reviewer for the PR body."*
 
 Log the token cost (if visible) and how long each approach took vs. doing it single-agent.
 

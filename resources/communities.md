@@ -102,7 +102,7 @@ Grow while you learn. Post essays, snippets, mini tutorials:
 
 ## 🎓 Structured courses (free / low cost)
 
-- **[DeepLearning.AI Short Courses](https://www.deeplearning.ai/short-courses/)** — 1-hour courses on every new framework.
+- **[DeepLearning.AI Short Courses](https://www.deeplearning.ai/courses)** — 1-hour courses on every new framework.
 - **[Fast.ai](https://www.fast.ai/)** — Jeremy Howard's top-down approach.
 - **[Andrej Karpathy — Zero to Hero playlist](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ)** — free, legendary.
 - **[Hugging Face Agents Course](https://huggingface.co/learn/agents-course)** — free, hands-on.

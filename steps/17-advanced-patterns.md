@@ -160,7 +160,7 @@ Several agents with different roles (advocate / skeptic / judge) argue; consensu
 **When:** safety-critical or open-ended decisions.
 **Pitfall:** expensive; only worth it when the problem's open-ended.
 
-**Reference:** [Debate as a Safety Technique — OpenAI](https://openai.com/research/debate)
+**Reference:** [Debate as a Safety Technique — OpenAI](https://openai.com/index/debate/)
 
 ---
 
@@ -212,14 +212,14 @@ Break it up. Prefer **many small, focused agents** orchestrated simply over **on
 
 - **[Anthropic — Building effective agents (talk)](https://www.youtube.com/results?search_query=anthropic+building+effective+agents)**
 - **[LangChain — Multi-agent patterns](https://www.youtube.com/@LangChain)**
-- **[AI Engineer Conference — multi-agent sessions](https://www.youtube.com/@aiengineerfoundation)**
+- **[AI Engineer Conference — multi-agent sessions](https://www.youtube.com/@aiDotEngineer)**
 
 ## 📚 Read
 
 - 📄 [**Anthropic — Building effective agents (essay)**](https://www.anthropic.com/research/building-effective-agents) — THE canonical read. Re-read it after every step.
-- 📄 [**Anthropic — Multi-agent research system**](https://www.anthropic.com/research/multi-agent-research-system)
+- 📄 [**Anthropic — Multi-agent research system**](https://www.anthropic.com/engineering/multi-agent-research-system)
 - 📄 [**ReAct paper**](https://arxiv.org/abs/2210.03629)
-- 📘 [**LangGraph — Multi-agent concepts**](https://langchain-ai.github.io/langgraph/concepts/multi_agent/)
+- 📘 [**LangGraph — Multi-agent concepts**](https://docs.langchain.com/oss/python/langchain/multi-agent)
 - 📘 [**OpenAI Agents SDK — Patterns**](https://github.com/openai/openai-agents-python)
 
 ---

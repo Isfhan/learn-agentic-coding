@@ -84,7 +84,7 @@ For a longer plain-English reference, keep the [glossary](../resources/glossary.
 
 | Term | In plain English |
 |------|------------------|
-| **LLM** | The brain. `gpt-5.6`, `claude-opus-5`, `gemini-3.7-flash`, Qwen, Llama, etc. |
+| **LLM** | The brain. `gpt-6-astra`, `claude-fable-5-1`, `gemini-3.8-flash`, DeepSeek, Qwen, etc. |
 | **Context window** | Everything the LLM can "see" right now (code + chat + tool results). Measured in tokens. |
 | **Token** | A chunk of text (≈¾ of an English word). "hello" = 1 token, "unbelievable" = 3. |
 | **Prompt** | What you type. The question or instruction. |

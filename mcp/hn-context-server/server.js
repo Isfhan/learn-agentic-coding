@@ -146,7 +146,8 @@ rl.on("line", async (line) => {
   try {
     const result = await routeRequest(msg);
     if (result !== null) {
-      result._meta = { protocolVersion: PROTOCOL_VERSION, serverInfo: SERVER_INFO };
+      result.resultType = "complete";
+      result._meta = { "io.modelcontextprotocol/serverInfo": SERVER_INFO };
       writeMessage({ jsonrpc: "2.0", id: msg.id, result });
     }
   } catch (err) {

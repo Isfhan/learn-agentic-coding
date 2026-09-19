@@ -266,7 +266,7 @@ Once you understand the loop, frameworks become valuable. They give you:
 | **OpenAI Agents SDK** | Python, TS | Official, minimal, solid |
 | **PydanticAI** | Python | Type-safe, Pythonic |
 | **CrewAI** | Python | Role-based multi-agent |
-| **AutoGen** | Python | Microsoft's; conversational multi-agent |
+| **Microsoft Agent Framework** | Python, .NET | Microsoft's successor to AutoGen; graph workflows + multi-agent |
 | **smolagents** (HF) | Python | Minimal, readable |
 | **Mastra** | TypeScript | TS-native; full-stack DX |
 | **DSPy** | Python | Prompt optimization, not orchestration |

@@ -14,8 +14,8 @@
 
 ## Subscriptions
 
-- Cursor docs, changelog, and [cursor.com/plugins](https://cursor.com/plugins)
-- Anthropic + OpenAI developer updates (GPT-5.6, Claude Fable 5)
+- Cursor docs, changelog, and [cursor.com/marketplace](https://cursor.com/marketplace)
+- Anthropic + OpenAI developer updates (GPT-6 Astra / GPT-5.6, Claude Fable 5.1)
 - MCP ecosystem: `2026-07-28` stateless spec shipped — check client support and migrate servers
 - Loop/graph/harness engineering articles (Step 19) — new "X engineering" disciplines appear often; re-check quarterly
 - AI engineering communities listed in `resources/communities.md`

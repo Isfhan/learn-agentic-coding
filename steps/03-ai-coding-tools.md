@@ -31,10 +31,10 @@ Built into (or deeply integrated with) your code editor.
 
 | Tool | Strength | Weakness | Pricing |
 |------|----------|----------|---------|
-| **Cursor** | Best-in-class agent (3.x Agents Window), Marketplace plugins, async subagents, worktrees, rules/skills/hooks | Forks VS Code (not VS Code itself) | ~$20/mo |
-| **GitHub Copilot (Agent Mode + coding agent)** | Universal, works in VS Code / JetBrains / Xcode; deep GitHub integration; MCP support; AI Credits billing since June 2026 | Less bleeding-edge than Cursor for some agent workflows | Free–$39/mo (Max $100) |
-| **Windsurf** | Cascade "flow" feels very natural | Smaller ecosystem | ~$15/mo |
-| **Google Antigravity** | Gemini 3.7 Flash-native agent IDE; strong multimodal + Google Cloud integration | Newer; Google-ecosystem focused | Plan-based |
+| **Cursor** | Best-in-class agent (Agents Window), Marketplace plugins, async subagents, worktrees, rules/skills/hooks; Cursor CLI included; Grok 4.6 available; now part of SpaceX (Aug 2026) | Forks VS Code (not VS Code itself) | ~$20/mo |
+| **GitHub Copilot (Agent Mode + coding agent)** | Universal, works in VS Code / JetBrains / Xcode; deep GitHub integration; MCP support; Copilot CLI; AI Credits billing since June 2026 | Less bleeding-edge than Cursor for some agent workflows | Free–$39/mo (Max $100) |
+| **Devin Desktop** (formerly Windsurf) | Agent Command Center; Devin Local (Cascade's successor) feels natural; runs Codex/Claude/OpenCode via ACP (Agent Client Protocol) | Renamed in 2026; name still settling | ~$20/mo |
+| **Google Antigravity** | Gemini 3.8 Flash-native agent IDE + `agy` CLI; runs some non-Google models (Claude, GPT-OSS); strong multimodal + Google Cloud integration | Newer; Google-ecosystem focused | Free; Google AI Pro ~$20, Ultra $100–$200 |
 
 ### 2. CLI-native (the "agent in a terminal" experience)
 
@@ -42,13 +42,15 @@ Run in your shell, see your files, execute commands directly.
 
 | Tool | Strength | Weakness | Pricing |
 |------|----------|----------|---------|
-| **Claude Code** | Most agent-native workflow; dynamic workflows, effort control, Skills, hooks, subagents, plugins | Tied to Anthropic | Usage-based (~$5/$25 per M tokens for Opus 5); Pro from $20/mo |
-| **OpenAI Codex CLI** | GPT-5.6 default (ChatGPT sign-in); `gpt-5.6` family (Sol/Terra/Luna) for API-key workflows; open-source Rust CLI; strong Terminal-Bench scores | Tied to OpenAI | Usage-based |
-| **Gemini CLI → Antigravity CLI** | Gemini 3.7 Flash / 3.1 Pro access; 1M context; Google Search grounding built in | Gemini CLI sunset June 18, 2026 for consumer tiers; Antigravity CLI is Go-based with async multi-agent workflows | Usage-based / plan-based |
-| **Qwen Code** | Fully open; Qwen3-Coder family; can run local or self-host | Infra required for best perf | Free (model costs) |
+| **Claude Code** | Most agent-native workflow; dynamic workflows, effort control, Skills, hooks, subagents, plugins | Tied to Anthropic | Usage-based (~$5/$25 per M tokens for Opus 5); Pro ~$17–20/mo |
+| **OpenAI Codex CLI** | GPT-6 Astra default in recent Codex CLI (0.153.4); GPT-5.6 Sol/Terra/Luna selectable; GPT-5.4 retired from Codex (ChatGPT sign-in) Aug 31, 2026; open-source Rust CLI; strong Terminal-Bench scores | Tied to OpenAI | Free / Go $8 / Plus $20 / Pro $100–$200 |
+| **Gemini CLI → Antigravity CLI** | Gemini 3.8 Flash / 3.1 Pro access, plus some third-party models (Claude, GPT-OSS); 1M context; Google Search grounding built in | Gemini CLI sunset June 18, 2026 for consumer tiers; Antigravity CLI (`agy`, Go-based) adds parallel subagents and async multi-agent workflows | Usage-based / plan-based |
+| **Qwen Code** | Fully open; Qwen3.8-Coder family; can run local or self-host | Infra required for best perf | Free (model costs) |
 | **Aider** | Token-efficient repo-map; git-native auto-commits | Terminal-only UX | Free (model costs) |
 | **OpenCode** | Model-agnostic (75+ providers, bring-your-own-model); large OSS community (~200k stars); MCP + skills + hooks support | Moved to the anomalyco org; Claude OAuth blocked Jan 2026 (removed Feb 2026) — bring API keys for Claude | Free (model costs) |
 | **Muse Code** (Meta, Aug 2026) | Fail-closed OS sandbox by default; cheap tokens ($1.25/$4.25 per M); async background agents with an audit event log | Brand new (shipped Aug 5, 2026); smaller ecosystem | Usage-based |
+| **Kimi Code** (Moonshot, 2026) | Open-source terminal agent; Kimi K3 / K2.8 models; parallel subagents (coder/explore/plan); ACP editor integration | Newer ecosystem; bring your own model provider | Usage-based |
+| **Grok Build** (xAI/SpaceXAI, v1.0 Aug 2026) | Rust terminal TUI; plan-then-execute; parallel subagents in git worktrees; open source (Apache-2.0) | Subscription required to use it | Bundled with SuperGrok ~$30/mo or X Premium+ |
 
 ### 3. OSS extensions for VS Code / JetBrains
 
@@ -68,8 +70,9 @@ You assign a task, they return a PR.
 | **OpenHands** (formerly OpenDevin) | Open-source autonomous coding agent | Self-hosted infra required |
 | **GitHub Copilot coding agent** | Tight GitHub issue → PR loop; good governance fit for GitHub teams | GitHub-only |
 | **Cursor Cloud Agents** | Spawn agents from phone/web; worktree isolation | Still maturing |
-| **OpenAI Codex (Cloud)** | Parallel multi-task execution; GPT-5.6 in Codex | Newer |
+| **OpenAI Codex (Cloud)** | Parallel multi-task execution; GPT-6 Astra in Codex | Newer |
 | **Gemini Enterprise Agent Platform** | Strong if your team lives in Google Cloud or Workspace | Product surface changes quickly |
+| **Jules V2** (Google) | Goal-driven async cloud agent; persistent workspace; GitHub issue → PR with a CI-fix loop | Async-only (no mid-task steering); V2 rollout still settling |
 
 ---
 
@@ -110,7 +113,7 @@ Pick a **primary** (your daily driver) and a **sidekick** (for when the primary 
 | **Claude Code** | **Cursor** | Power users who live in the terminal but want an IDE for browsing |
 | **GitHub Copilot** | **Aider** | GitHub-heavy teams wanting governance + a free terminal fallback |
 | **Copilot coding agent** | **Codex CLI** | GitHub-first teams that want issue-to-PR automation plus a terminal backup |
-| **Antigravity CLI** | **Cursor or Claude Code** | Learners who want large-context exploration (Gemini 3.7 Flash) plus a familiar editor agent |
+| **Antigravity CLI** | **Cursor or Claude Code** | Learners who want large-context exploration (Gemini 3.8 Flash) plus a familiar editor agent |
 | **Cline** | **Qwen Code** | Privacy-focused / self-hosted / no-cloud environments |
 
 > Going through this roadmap, **we'll use both Cursor (Step 04) and Claude Code (Step 05)**. If you can, install both. They're complementary.

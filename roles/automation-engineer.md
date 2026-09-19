@@ -22,7 +22,7 @@ Turns business processes into agent-powered workflows. The RPA (robotic process 
 
 | Signal | Number |
 |---|---|
-| Market shift | RPA → agentic platforms (UiPath renamed itself "Platform for Agentic Automation") |
+| Market shift | RPA → agentic platforms (UiPath now sells its "Platform for Agentic Automation") |
 | Enterprise adoption | 60% of new enterprise software projects include an agentic component |
 | US salary | $150K–$250K (agentic automation specialists) |
 | 2027 outlook | McKinsey: agents automate ~30% of knowledge-work tasks by end of 2027 |

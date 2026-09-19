@@ -10,11 +10,11 @@
 |------|------|
 | **[caramaschiHG/awesome-ai-agents-2026](https://github.com/caramaschiHG/awesome-ai-agents-2026)** | 340+ agent tools across 20+ categories. Updated frequently. |
 | **[archersama/awesome-agentic-coding-papers](https://github.com/archersama/awesome-agentic-coding-papers)** | Research papers on agentic coding. |
-| **[ARUNAGIRINATHAN-K/awesome-ai-agents](https://github.com/ARUNAGIRINATHAN-K/awesome-ai-agents)** | Orchestration frameworks + coding agents. |
+| **[ARUNAGIRINATHAN-K/awesome-ai-agents-2026](https://github.com/ARUNAGIRINATHAN-K/awesome-ai-agents-2026)** | Orchestration frameworks + coding agents. |
 | **[Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps)** | LLM app examples — great project ideas. |
 | **[e2b-dev/awesome-ai-agents](https://github.com/e2b-dev/awesome-ai-agents)** | Another curated index. |
 | **[dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide)** | Curated prompt engineering reference. |
-| **[dair-ai/ML-Papers-of-the-Week](https://github.com/dair-ai/ML-Papers-of-the-Week)** | Weekly papers roundup. |
+| **[dair-ai/AI-Papers-of-the-Week](https://github.com/dair-ai/AI-Papers-of-the-Week)** | Weekly papers roundup. |
 
 ---
 
@@ -23,13 +23,13 @@
 | Repo | Notes |
 |------|-------|
 | **[anthropics/claude-code](https://github.com/anthropics/claude-code)** | Official Claude Code — source, issues, plugins. |
-| **[paul-gauthier/aider](https://github.com/paul-gauthier/aider)** | Terminal agent with git + repo map. |
+| **[Aider-AI/aider](https://github.com/Aider-AI/aider)** | Terminal agent with git + repo map. |
 | **[cline/cline](https://github.com/cline/cline)** | Autonomous VS Code extension. |
 | **[continuedev/continue](https://github.com/continuedev/continue)** | Configurable IDE assistant. |
 | **[QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)** | Alibaba's open CLI agent. |
-| **[RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code)** | Cline fork with role-based modes. |
+| **[Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)** | Active fork of Roo/Cline with role-based modes. |
 | **[huggingface/smolagents](https://github.com/huggingface/smolagents)** | Tiny, readable agent framework — great for learning. |
-| **[All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)** | Open-source autonomous coding agent (formerly OpenDevin). |
+| **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | Open-source autonomous coding agent (formerly OpenDevin). |
 
 ---
 
@@ -37,9 +37,9 @@
 
 | Repo | Notes |
 |------|-------|
-| **[modelcontextprotocol/specification](https://github.com/modelcontextprotocol/specification)** | Canonical MCP spec. |
+| **[modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol)** | Canonical MCP spec. |
 | **[modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk)** | TS SDK to build servers. |
-| **[modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk)** | Python SDK (FastMCP). |
+| **[modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk)** | Python SDK (MCPServer). |
 | **[modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers)** | Official reference servers. READ THIS SOURCE. |
 | **[modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector)** | Web UI for testing MCP servers. |
 | **[punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)** | Community registry. |
@@ -78,7 +78,7 @@
 |------|-------|
 | 📄 [**LangChain — The Art of Loop Engineering**](https://www.langchain.com/blog/the-art-of-loop-engineering) | The 4 stacked loops: agent → verification → event-driven → hill-climbing. |
 | 📄 [**LangChain — 3 Years of Graph Engineering with LangGraph**](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph) | Nodes/edges/state; when to use a graph vs. a free agent loop. |
-| 📄 [**swyx — loopcraft: the art of stacking loops**](https://www.latent.space/p/ainews-loopcraft-the-art-of-stacking) | The essay that named the skill. |
+| 📄 [**swyx — loopcraft: the art of stacking loops**](https://www.latent.space/p/loopcraft) | The essay that named the skill. |
 | 📄 [**The New Stack — FDE is AI's hottest job**](https://thenewstack.io/forward-deployed-engineer-fde-openai-google/) | What forward deployed engineers do and how to become one. |
 | 🌐 [**loopengineering.io**](https://loopengineering.io/) | Hands-on experiments with agentic loops. |
 | 📘 [**LangGraph docs — Graph API**](https://docs.langchain.com/oss/python/langgraph/graph-api) | Nodes, edges, and state, hands-on. |
@@ -102,8 +102,8 @@
 | Repo | Notes |
 |------|-------|
 | **[OWASP/www-project-top-10-for-large-language-model-applications](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications)** | Official OWASP content. |
-| **[leondz/garak](https://github.com/leondz/garak)** | LLM vulnerability scanner. |
-| **[protectai/rebuff](https://github.com/protectai/rebuff)** | Prompt-injection detector. |
+| **[NVIDIA/garak](https://github.com/NVIDIA/garak)** | LLM vulnerability scanner. |
+| **[NVIDIA-NeMo/Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)** | Jailbreak / prompt-injection guardrails. |
 
 ---
 

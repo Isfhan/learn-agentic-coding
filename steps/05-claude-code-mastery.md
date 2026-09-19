@@ -21,7 +21,7 @@ Claude Code is a terminal-native agent. Pair it with Cursor and you become dange
 npm i -g @anthropic-ai/claude-code
 
 # Authenticate
-claude login
+claude auth login
 
 # Run in your repo
 cd my-project
@@ -71,8 +71,8 @@ Frequently used:
 - `/init` — scaffold a `CLAUDE.md`.
 - `/clear` — reset context (start fresh — you'll do this often).
 - `/compact` — summarize & compress context when it's getting full.
-- `/edit` — enter edit mode on a file.
-- `/model` — switch between Haiku / Sonnet / Opus / Fable mid-session (e.g., `claude-sonnet-5`, `claude-opus-5`, `claude-fable-5`).
+- `/memory` — view and edit your `CLAUDE.md` memory files.
+- `/model` — switch between Haiku / Sonnet / Opus / Fable mid-session (e.g., `claude-sonnet-5`, `claude-opus-5`, `claude-fable-5-1`).
 - `/plugin` — manage plugins.
 
 ### Custom slash commands
@@ -137,11 +137,10 @@ Spin up child agents for scoped tasks.
   across the repo and summarize the patterns?
 ```
 
-Built-ins mirror Cursor's:
-- `explore` — read-only codebase search
-- `shell` — bash specialist
-- `generalPurpose` — full-power sub-agent
-- `browser-use` — web automation via MCP
+Built-ins:
+- `Explore` — read-only codebase search
+- `Plan` — read-only research for plan mode
+- `general-purpose` — full-power sub-agent
 
 Why use them?
 - **Context isolation** — their noisy exploration doesn't clog your main session.
@@ -154,18 +153,28 @@ More in [Step 12](./12-subagents-orchestration.md).
 
 ## 6. Hooks
 
-Like Cursor's, but config lives at `.claude/hooks.json` (project) or `~/.claude/hooks.json` (user).
+Like Cursor's, but config lives in `.claude/settings.json` (project) or `~/.claude/settings.json` (user), under the `hooks` key.
 
 ```json
 {
-  "version": 1,
   "hooks": {
-    "afterFileEdit": [
-      { "command": "pnpm prettier --write \"$CLAUDE_EDITED_FILE\"" }
-    ],
-    "beforeShellExecution": [
+    "PostToolUse": [
       {
-        "prompt": "Is this command safe to run? Block `rm -rf /`, `git push --force`, `DROP TABLE`, any command that deletes data without confirmation."
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "jq -r '.tool_input.file_path' | xargs pnpm prettier --write" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Is this command safe to run? Block `rm -rf /`, `git push --force`, `DROP TABLE`, any command that deletes data without confirmation."
+          }
+        ]
       }
     ]
   }
@@ -179,11 +188,11 @@ Hooks can be **command-based** (shell scripts) or **prompt-based** (LLM evaluate
 ## 7. MCP in Claude Code
 
 ```bash
-claude mcp add github npx -y @modelcontextprotocol/server-github
+claude mcp add github -- npx -y @modelcontextprotocol/server-github
 claude mcp list
 ```
 
-Or edit `~/.claude/mcp.json` directly. Same servers work in Claude Code, Cursor, and Copilot — that's the whole point of MCP.
+Or edit your project's `.mcp.json` (project scope) or `~/.claude.json` (user scope) directly. Same servers work in Claude Code, Cursor, and Copilot — that's the whole point of MCP.
 
 ---
 
@@ -192,7 +201,7 @@ Or edit `~/.claude/mcp.json` directly. Same servers work in Claude Code, Cursor,
 Claude Code plugins bundle **commands + skills + hooks + MCP** into one installable unit. Think of them as the "VS Code extensions" of agents.
 
 ```bash
-claude plugin add https://github.com/anthropics/skills
+claude plugin install github@claude-plugins-official
 ```
 
 Browse the growing plugin ecosystem on GitHub under [`claude-plugins`](https://github.com/topics/claude-plugins).
@@ -203,7 +212,7 @@ Browse the growing plugin ecosystem on GitHub under [`claude-plugins`](https://g
 
 ### 🌙 The unattended overnight refactor
 ```bash
-claude --headless "Add TypeScript strict mode. For every new error, either
+claude -p "Add TypeScript strict mode. For every new error, either
 fix the type or add a narrow @ts-expect-error with a comment explaining why.
 Commit in batches of 20 files with meaningful messages."
 ```
@@ -221,7 +230,8 @@ Open Claude Code at a parent folder containing 5 repos. Ask: *"In each subdirect
 
 - **[Official Claude Code tutorials](https://claude.com/resources/tutorials)** — Anthropic's own.
 - **["Mastering Claude Code in 30 Minutes" — Anthropic](https://www.youtube.com/watch?v=AOfogJZ70OQ)** — official feature walkthrough incl. skills.
-- **["Claude Code Plugins Tutorial: Install **["Claude Plugins & Skills Tutorial (All Updates Combined)"](https://www.youtube.com/watch?v=-KusSduAP1A)** — Ansh Mehra, 26-min deep dive. Build Your Own" — Leon van Zyl](https://www.youtube.com/watch?v=-KusSduAP1A)** — plugins + skills deep dive.
+- **["Claude Code Plugins Tutorial: Install & Build Your Own" — Leon van Zyl](https://www.youtube.com/watch?v=-KusSduAP1A)** — plugins + skills deep dive.
+- **["Claude Plugins & Skills Tutorial (All Updates Combined)" — Ansh Mehra](https://www.youtube.com/watch?v=6EFOT6hjvAU)** — 26-min deep dive.
 - **["How to Set Up Claude Code in 2026" — Leon van Zyl](https://www.youtube.com/watch?v=kddjxKEeCuM)** — current setup + settings walkthrough.
 
 ## 📚 Read

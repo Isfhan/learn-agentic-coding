@@ -24,7 +24,7 @@ to *"I design, build, test, and ship production agent systems."*
 
 You already know basic programming: variables, loops, functions, and basic Git. You do **not** need to know agent tools yet.
 
-This roadmap is for learners who use, or want to use, **Cursor**, **Claude Code**, **Qwen CLI**, **GitHub Copilot**, **Codex**, **Google Antigravity**, or similar tools. It explains the buzzwords as you meet them: **MCP (Model Context Protocol: a standard way for AI tools to connect to tools and data)**, **skills (reusable agent instructions)**, **rules (project guidance)**, **hooks (scripts that run around agent actions)**, **subagents (smaller agents for focused work)**, **context engineering (choosing what the AI sees)**, and **evals (tests for AI behavior)**.
+This roadmap is for learners who use, or want to use, **Cursor**, **Claude Code**, **Qwen Code**, **GitHub Copilot**, **Codex**, **Google Antigravity**, or similar tools. It explains the buzzwords as you meet them: **MCP (Model Context Protocol: a standard way for AI tools to connect to tools and data)**, **skills (reusable agent instructions)**, **rules (project guidance)**, **hooks (scripts that run around agent actions)**, **subagents (smaller agents for focused work)**, **context engineering (choosing what the AI sees)**, and **evals (tests for AI behavior)**.
 
 This roadmap maps the deeper layer under everyday AI coding.
 
@@ -145,7 +145,7 @@ Every track reuses the same 21 steps — you never learn something twice.
 
 ---
 
-## 🔥 The big picture: 6 ideas that will save you months
+## 🔥 The big picture: 7 ideas that will save you months
 
 Before you dive in, internalize these. Everything else is commentary.
 
@@ -162,7 +162,7 @@ Before you dive in, internalize these. Everything else is commentary.
 ## 🌟 What makes this roadmap different
 
 - ✅ **Tool-aware, not vendor-locked.** We cover Cursor, Claude Code, Qwen, Aider, Cline, Continue, Copilot, Codex, Gemini, Antigravity, and cloud agents.
-- ✅ **2026-current.** GPT-5.6, Claude Fable 5, Gemini 3.7 Flash, the stateless MCP `2026-07-28` spec, Skills, Hooks, async subagents — the stuff that didn't exist 12 months ago.
+- ✅ **2026-current.** GPT-6 Astra + GPT-5.6, Claude Fable 5.1 / Opus 5, Gemini 3.8 Flash, the stateless MCP `2026-07-28` spec, Skills, Hooks, async subagents — the stuff that didn't exist 12 months ago.
 - ✅ **Free & open-source.** No course paywall. Every link is a YouTube video, docs page, or GitHub repo.
 - ✅ **Hands-on.** Every step ends with an exercise you can finish in under an hour.
 - ✅ **Maintained.** The AI tooling space moves weekly. We keep this current — [see CONTRIBUTING](./CONTRIBUTING.md).

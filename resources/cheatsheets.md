@@ -20,7 +20,7 @@ while not done:
 
 | Term | One-line |
 |------|---------|
-| **LLM** | The brain (GPT / Claude / Gemini / Qwen / Llama). |
+| **LLM** | The brain (GPT / Claude / Gemini / Qwen / DeepSeek / Kimi / GLM / Grok). |
 | **Token** | ~¾ of a word. You pay per token. |
 | **Context window** | Max tokens the LLM can see in a turn. |
 | **System prompt** | Hidden setup instructions the tool provides. |
@@ -73,10 +73,10 @@ pnpm typecheck && pnpm test && pnpm lint
 ```json
 {
   "mcpServers": {
-    "github":     { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-github"],    "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "$GH_PAT" } },
-    "postgres":   { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-postgres", "$DATABASE_URL"] },
+    "memory":     { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory"] },
+    "git":        { "command": "uvx", "args": ["mcp-server-git", "--repository", "/abs/path"] },
     "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/abs/path"] },
-    "fetch":      { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-fetch"] }
+    "fetch":      { "command": "uvx", "args": ["mcp-server-fetch"] }
   }
 }
 ```

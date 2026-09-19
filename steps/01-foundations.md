@@ -64,10 +64,12 @@ Examples of common limits in September 2026. Check current vendor docs before tr
 
 | Model family | Example models | Context window |
 |--------------|----------------|----------------|
-| OpenAI GPT-5.6 / Codex | `gpt-5.6` (Sol · Terra · Luna), `gpt-5.4-mini` | ~1M (GPT-5.6 tiers); 400K (mini) |
-| Anthropic Claude | `claude-fable-5`, `claude-opus-5`, `claude-sonnet-5` | 1M (Fable · Opus · Sonnet); 200K (Haiku 4.5) |
-| Google Gemini | `gemini-3.7-flash`, `gemini-3.1-pro` | 1M (all current 3.x tiers) |
-| Open-source (Qwen, Llama) | Qwen3-Coder, Llama 4 | 128K–256K tokens |
+| OpenAI GPT-6 / GPT-5.6 | `gpt-6-astra`, `gpt-5.6` (Sol · Terra · Luna) | ~1.05M (GPT-6 Astra · GPT-5.6 tiers) |
+| Anthropic Claude | `claude-fable-5-1`, `claude-mythos-5-1`, `claude-opus-5`, `claude-sonnet-5`, `claude-haiku-4-5` | 1M (Fable 5.1 · Mythos 5.1 · Opus 5 · Sonnet 5); 200K (Haiku 4.5) |
+| Google Gemini | `gemini-3.8-flash`, `gemini-3.1-pro` | 1M (all current 3.x tiers) |
+| xAI Grok | `grok-4.6` | 500K |
+| Meta Muse Spark | `muse-spark-1.3` | 1M |
+| Open weights (DeepSeek, Qwen, GLM, Kimi) | DeepSeek V4.1 Flash, Qwen3.8, GLM-5.3, Kimi K3 | ~1M (recent releases) |
 
 ### ⚠️ The cliff
 
@@ -85,7 +87,7 @@ When an LLM generates a response, it picks the next token from a probability dis
 - **Temperature = 0.7** → more creative, more varied.
 - **Temperature = 1.0+** → gets weird.
 
-Most coding agents set temperature low (0–0.3) by default. You usually don't need to touch it.
+Most coding agents set temperature low (0–0.3) by default — though some of the newest reasoning-first models (for example, GPT-6 Astra) don't expose temperature or top-p at all. You usually don't need to touch it.
 
 **Top-p** (nucleus sampling: limiting choices to the most likely next tokens) is a different lever. It samples only from the top X% of **probability mass** (the group of likely next-token choices). Use `top_p = 0.95` and temperature together only when you know why; tweaking both is too much for most coding tasks.
 
@@ -113,9 +115,9 @@ In an agent loop, hallucinations compound:
 
 | Type | What it is | Example | When coders use it |
 |------|-----------|---------|---------------------|
-| **Base model** | Raw next-token predictor, not yet tuned with RLHF (reinforcement learning from human feedback) | Llama 4 base | Almost never directly |
-| **Instruct model** | Fine-tuned to follow instructions | `gpt-5.4-mini`, `claude-sonnet-5`, `gemini-3.7-flash` | Default for most agent work |
-| **Reasoning model** | Generates a hidden "thinking" pass before answering | `gpt-5.6`, `claude-fable-5`, `claude-opus-5` | Hard debugging, architecture, multi-step planning |
+| **Base model** | Raw next-token predictor, not yet tuned with RLHF (reinforcement learning from human feedback) | DeepSeek V4.1 base | Almost never directly |
+| **Instruct model** | Fine-tuned to follow instructions | `gpt-5.6-luna`, `claude-sonnet-5`, `gemini-3.8-flash` | Default for most agent work |
+| **Reasoning model** | Generates a hidden "thinking" pass before answering | `gpt-6-astra`, `claude-fable-5-1`, `claude-opus-5` | Hard debugging, architecture, multi-step planning |
 
 **Rule of thumb for coding:**
 

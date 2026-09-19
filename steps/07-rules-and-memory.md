@@ -54,10 +54,10 @@ flowchart LR
 
 **The single best 2026 convention:** put a file named `AGENTS.md` at your repo root.
 
-- Claude Code reads it automatically.
+- Claude Code reads `CLAUDE.md` instead — add `@AGENTS.md` to your `CLAUDE.md` to import it.
 - Cursor reads it (and `.cursor/rules/` also).
 - OpenAI Codex reads it.
-- Aider and Cline may support it via configuration — verify in each tool's docs.
+- Aider reads it when you add `read: AGENTS.md` to `.aider.conf.yml`; Cline reads it natively.
 - Any future tool *should* read it too.
 
 This means your rules travel with the repo across tools. **Write once, use everywhere.**
@@ -71,10 +71,10 @@ This means your rules travel with the repo across tools. **Write once, use every
 One-paragraph: what this is, who uses it, what it talks to.
 
 ## Tech stack
-- Language: TypeScript 5.4, strict mode
-- Runtime: Node 20
+- Language: TypeScript 7.0, strict mode
+- Runtime: Node 24
 - Framework: Fastify 5
-- DB: Postgres 16 via Prisma 5
+- DB: Postgres 18 via Prisma 7
 - Tests: Vitest
 - Lint: Biome
 
@@ -159,13 +159,13 @@ People conflate these. Here's the crisp difference:
 
 ## 🎥 Watch
 
-- **[Cursor docs: Rules](https://cursor.com/docs/context/rules-for-ai)** — official video + text.
+- **[Cursor docs: Rules](https://cursor.com/docs/context/rules)** — official rules reference.
 - **["The AGENTS.md convention explained"](https://www.youtube.com/results?search_query=AGENTS.md+convention+tutorial)** — search recent videos.
 - **[Theodoros Kokosioulis — Cursor rules complete guide](https://theodoroskokosioulis.com/blog/cursor-rules-commands-skills-hooks-guide/)** — clearest written deep dive.
 
 ## 📚 Read
 
-- 📘 [**PatrickJS/awesome-cursorrules**](https://github.com/PatrickJS/awesome-cursorrules) — 1000s of community rule files. Steal.
+- 📘 [**PatrickJS/awesome-cursorrules**](https://github.com/PatrickJS/awesome-cursorrules) — hundreds of community rule files. Steal.
 - 📘 [**openai/agents.md spec**](https://github.com/openai/agents.md) — the emerging AGENTS.md spec.
 - 📘 [**Anthropic: Writing effective tools for agents**](https://www.anthropic.com/engineering/writing-tools-for-agents) — applies to rules too.
 

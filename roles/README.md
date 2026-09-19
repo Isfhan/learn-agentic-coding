@@ -24,7 +24,7 @@ Agentic AI job postings grew **280% year-over-year** to ~90,000 US listings (Sta
 | **Forward Deployed Engineer (FDE)** | +800% postings YoY; 42x role growth | $185K–$330K ($385K+ at frontier labs) | Enterprise AI bottleneck | [Full track](./fde.md) |
 | **Automation Engineer** | RPA → agentic shift; 60% of new enterprise projects have agentic components | $150K–$250K | Agents automate ~30% of knowledge work by 2027 | [Full track](./automation-engineer.md) |
 | **AgentOps / Reliability Engineer** | New role family (2025–26); rides the +280% agentic-postings wave | $185K–$320K | AgentOps becomes a standard enterprise function | [Full track](./agentops.md) |
-| **ML Engineer (applied)** | WEF: AI/ML fastest-growing job by 2027 (~1M new jobs, +40%) | $140K–$170K (senior $200K+) | +40% growth by 2027 | [Adjacent](./ml-engineer.md) |
+| **ML Engineer (applied)** | WEF: AI/ML specialists among the fastest-growing jobs by 2030 | $140K–$170K (senior $200K+) | Strong growth through 2030 | [Adjacent](./ml-engineer.md) |
 | **AI Product Manager** | Top-paying non-code path | $145K–$175K (senior $210K+) | Grows as AI goes strategic | [Adjacent](./ai-product-manager.md) |
 | **Data Engineer** | #1 in recruiter search volume | $120K–$160K | Pipelines stay foundational | [Adjacent](./data-engineer.md) |
 | **Prompt Engineer** | Exists but merging INTO AI Engineer | $110K–$135K | Standalone titles decline | [Adjacent](./prompt-engineer.md) |

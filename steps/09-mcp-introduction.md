@@ -163,24 +163,23 @@ claude mcp add github npx -y @modelcontextprotocol/server-github
 claude mcp list
 ```
 
-Or edit `~/.claude/mcp.json` directly. Same format as Cursor's file.
+Or edit `.mcp.json` (project scope) or `~/.claude.json` (user scope) directly. Same `mcpServers` format as Cursor's file.
 
 ---
 
 ## 6. Battle-tested MCP servers (2026)
 
-Official servers from [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers):
+Official reference servers from [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers):
 
 - **filesystem** — read/write local files
-- **github** — issues, PRs, code search
-- **gitlab**, **bitbucket**
-- **postgres**, **sqlite**, **mysql**
-- **brave-search**, **fetch** (web fetch)
-- **slack**, **notion**, **google-drive**
-- **puppeteer**, **playwright** (browser control)
-- **aws**, **gcp**, **cloudflare**
+- **fetch** — web fetch
+- **git** — read, search, and manipulate Git repositories
 - **memory** — long-term memory server
 - **sequential-thinking** — structured reasoning helper
+- **everything** — reference/test server with prompts, resources, and tools
+- **time** — timezone conversion
+
+Popular servers like **github**, **postgres**, **sqlite**, **slack**, and **brave-search** are now archived at [servers-archived](https://github.com/modelcontextprotocol/servers-archived) or maintained by their communities — browse the official [MCP Registry](https://registry.modelcontextprotocol.io/) for the full list.
 
 Community-maintained registry: **[mcp.so](https://mcp.so/)** — hundreds of servers, many niche.
 

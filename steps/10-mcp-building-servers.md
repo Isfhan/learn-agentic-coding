@@ -30,7 +30,7 @@ npm i -D typescript @types/node tsx
 npx tsc --init
 ```
 
-> **SDK version note:** SDK **v2 is now the stable release line** (TS `2.0.0+`, split into `@modelcontextprotocol/server` and `@modelcontextprotocol/client`; Python ships stable `mcp` 2.0.0, where `FastMCP` was renamed `MCPServer`). v2 implements the stateless `2026-07-28` spec — no `initialize` handshake, protocol version carried per-request in `_meta`. The tutorial below uses the v1 API for clarity; v1 keeps working during the transition window (bug + security fixes through early 2027), so both APIs are valid to learn today. See the [v2 docs](https://ts.sdk.modelcontextprotocol.io/v2/) and the [TS SDK repo](https://github.com/modelcontextprotocol/typescript-sdk) for migration notes.
+> **SDK version note:** SDK **v2 is now the stable release line** (TS `2.0.0+`, split into `@modelcontextprotocol/server` and `@modelcontextprotocol/client`; Python ships stable `mcp` 2.x, where `FastMCP` was renamed `MCPServer`). v2 supports the stateless `2026-07-28` spec — no `initialize` handshake, protocol version carried per-request in `_meta`. In TypeScript, `2026-07-28` is an explicit opt-in (`createMcpHandler` for HTTP, `serveStdio` for stdio); a hand-constructed `McpServer` still speaks the 2025-era protocol by default. Python serves both protocol eras over the same app. The tutorial below uses the v1 API for clarity; v1 moves to maintenance (critical fixes and security patches), so both APIs are valid to learn today. See the [v2 docs](https://ts.sdk.modelcontextprotocol.io/v2/) and the [TS SDK repo](https://github.com/modelcontextprotocol/typescript-sdk) for migration notes.
 
 ### `src/index.ts`
 

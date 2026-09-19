@@ -50,7 +50,7 @@ These 11 consistently produce high-signal content on agentic coding:
 - **[@swyx](https://x.com/swyx)** — Latent Space podcast host; great curator.
 - **[@HamelHusain](https://x.com/HamelHusain)** — evals & practical ML.
 - **[@hwchase17](https://x.com/hwchase17)** — LangChain founder.
-- **[@steipete](https://x.com/steipete)** — loop & graph engineering takes; the term "graph engineering" started here.
+- **[@steipete](https://x.com/steipete)** — loop & graph engineering takes; the July 2026 "graph engineering" wave started here.
 - **[@mattpocockuk](https://x.com/mattpocockuk)** — clear AI + TS content.
 - **[@dair_ai](https://x.com/dair_ai)** — Elvis Saravia's daily AI feed.
 
@@ -89,8 +89,8 @@ Pick 1–2. Unsubscribing is fine.
 - 🎧 **[Latent Space](https://www.latent.space/podcast)** — weekly; the *the* podcast for AI devs.
 - 🎧 **[The AI Engineer Podcast](https://www.latent.space/podcast)** — also on Spotify; search "Latent Space" or "AI Engineer".
 - 🎧 **[No Priors](https://www.nopriors.com/)** — Sarah Guo; exec/founder angle.
-- 🎧 **[Practical AI](https://changelog.com/practicalai)** — weekly, grounded.
-- 🎧 **[Dwarkesh Patel](https://www.dwarkeshpatel.com/podcast)** — deep interviews with researchers.
+- 🎧 **[Practical AI](https://practicalai.show/)** — weekly, grounded.
+- 🎧 **[Dwarkesh Patel](https://www.dwarkesh.com/podcast)** — deep interviews with researchers.
 
 ---
 
@@ -132,7 +132,7 @@ Protect those. Replace specific tools as needed.
 
 Run this checklist once per quarter when you update your AI stack or this roadmap.
 
-- **Capability changed?** Check whether Cursor, Claude Code, Copilot, Codex, Gemini/Antigravity, Muse Code, OpenCode, Qwen, Cline, Continue, Aider, and cloud agents added or removed major features.
+- **Capability changed?** Check whether Cursor, Claude Code, Copilot, Codex, Google Antigravity, Muse Code, OpenCode, Qwen, Cline, Continue, Aider, and cloud agents added or removed major features.
 - **MCP support changed?** Verify whether each tool supports MCP tools, resources, prompts, auth, and remote servers.
 - **Security model changed?** Review approval prompts, sandboxing, token storage, and destructive-action controls.
 - **Cost changed?** Note pricing, rate limits, context window size, and model availability.
@@ -144,7 +144,7 @@ Run this checklist once per quarter when you update your AI stack or this roadma
 
 ## 🎥 Watch
 
-- **[Latent Space podcast (YouTube)](https://www.youtube.com/@latentspacepodcast)** — always current.
+- **[Latent Space podcast (YouTube)](https://www.youtube.com/@LatentSpacePod)** — always current.
 - **[Anthropic YouTube](https://www.youtube.com/@anthropic-ai)** — official.
 - **[OpenAI YouTube](https://www.youtube.com/@OpenAI)** — official.
 
@@ -152,7 +152,7 @@ Run this checklist once per quarter when you update your AI stack or this roadma
 
 - 📘 [**caramaschiHG/awesome-ai-agents-2026**](https://github.com/caramaschiHG/awesome-ai-agents-2026) — the living index.
 - 📘 [**awesome-llm-apps**](https://github.com/Shubhamsaboo/awesome-llm-apps) — great for project inspiration.
-- 📘 [**dair-ai/ML-Papers-of-the-Week**](https://github.com/dair-ai/ML-Papers-of-the-Week)
+- 📘 [**dair-ai/AI-Papers-of-the-Week**](https://github.com/dair-ai/AI-Papers-of-the-Week)
 
 ---
 

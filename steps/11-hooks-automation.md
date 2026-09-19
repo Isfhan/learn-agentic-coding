@@ -26,7 +26,7 @@ sessionStart ──► preToolUse ──► [tool runs] ──► postToolUse �
                "validate!"                       "format! lint!"
 ```
 
-Every agentic tool (Cursor, Claude Code) fires a similar set of events. Names and schemas differ slightly — always check your tool's docs.
+Every agentic tool (Cursor, Claude Code, Google Antigravity) fires a similar set of events. Names and schemas differ slightly — always check your tool's docs.
 
 ### Common hook events
 
@@ -41,7 +41,7 @@ Every agentic tool (Cursor, Claude Code) fires a similar set of events. Names an
 | `beforeMCPExecution` | Before MCP call | Scan args for secrets |
 | `subagentStart` / `subagentStop` | Sub-agent boundaries | Attribute cost, swap rules |
 
-All hook configs should include `"version": 1` at the top level.
+Cursor hook configs require `"version": 1` at the top level. Claude Code and Antigravity define their hooks inside their settings/hooks JSON without a version field.
 
 > **Production note:** hooks are how the **event-driven loop** works — an agent that starts on webhooks and schedules instead of a human typing a prompt. See [Step 19](./19-agent-engineering.md).
 
@@ -51,14 +51,14 @@ All hook configs should include `"version": 1` at the top level.
 
 ### a) Command hooks — deterministic
 
-A shell command. Cursor passes hook context as **JSON on stdin**; the script reads it, then exits 0 (allow) or non-zero (block). Some tools also expose env vars like `$CURSOR_EDITED_FILE` (Cursor) or `$CLAUDE_EDITED_FILE` (Claude Code).
+A shell command. Cursor passes hook context as **JSON on stdin**; the script reads it, then exits 0 (allow) or 2 (block). Other non-zero exit codes fail open by default unless the hook sets `failClosed: true`. Useful env vars include `$CURSOR_PROJECT_DIR` (Cursor) and `$CLAUDE_PROJECT_DIR` (Claude Code); the edited file path arrives in the JSON payload.
 
 ```json
 {
   "version": 1,
   "hooks": {
     "afterFileEdit": [
-      { "command": "pnpm prettier --write \"$CURSOR_EDITED_FILE\"" }
+      { "command": "pnpm prettier --write \"$(jq -r .file_path)\"" }
     ]
   }
 }
@@ -94,7 +94,7 @@ Slower + costs tokens, but **great for nuanced policies** no regex can catch.
 
 ```json
 "afterFileEdit": [
-  { "command": "pnpm prettier --write \"$CURSOR_EDITED_FILE\" 2>/dev/null || true" }
+  { "command": "pnpm prettier --write \"$(jq -r .file_path)\" 2>/dev/null || true" }
 ]
 ```
 
@@ -155,7 +155,8 @@ Catches accidental secret leakage to third-party MCP servers.
 | Tool | Project | User |
 |------|---------|------|
 | Cursor | `.cursor/hooks.json` | `~/.cursor/hooks.json` |
-| Claude Code | `.claude/hooks.json` | `~/.claude/hooks.json` |
+| Claude Code | `.claude/settings.json` | `~/.claude/settings.json` |
+| Antigravity | `.agents/hooks.json` | `~/.gemini/config/hooks.json` |
 
 Project-level beats user-level. Commit project hooks to git.
 
@@ -178,7 +179,7 @@ Project-level beats user-level. Commit project hooks to git.
 
 When a hook misbehaves, you need visibility. Tips:
 
-- Log to a file: `"command": "bash -c 'echo \"$CURSOR_EDITED_FILE\" >> ~/hooks.log && prettier --write \"$CURSOR_EDITED_FILE\"'"`.
+- Log to a file: `"command": "bash -c 'tee -a ~/hooks.log | jq -r .file_path | xargs -I{} prettier --write \"{}\"'"`.
 - Start with `exit 0` — confirm the hook *fires* before adding real logic.
 - Keep hook commands fast (<500ms). Slow hooks make the agent feel broken.
 - For prompt hooks, err on the side of allowing — false blocks are worse than false allows during development.
@@ -203,7 +204,7 @@ When a hook misbehaves, you need visibility. Tips:
 
 In one of your projects:
 
-1. Create `.cursor/hooks.json` (or `.claude/hooks.json`) with:
+1. Create `.cursor/hooks.json` (or Claude Code's `.claude/settings.json`) with:
    - A **`sessionStart`** command that prints `git status`.
    - An **`afterFileEdit`** command that runs your formatter.
    - A **`beforeShellExecution`** prompt that blocks dangerous commands.

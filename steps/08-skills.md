@@ -122,9 +122,9 @@ See `example.md` in this folder for a real, good PR body.
 | **Claude Code** | `.claude/skills/<name>/SKILL.md` or `~/.claude/skills/…` |
 | **Cursor** | `.cursor/skills/<name>/SKILL.md` or via Marketplace plugin |
 | **Plugins** | Bundle multiple skills into one installable |
-| **Claude.ai** | Settings → Skills (for the consumer web app) |
+| **Claude.ai** | Customize → Skills (for the consumer web app) |
 
-All follow the same "folder with a `SKILL.md`" format. Write once, copy to both `.claude/skills/` and `.cursor/skills/`.
+All follow the same **Agent Skills** open standard ([agentskills.io](https://agentskills.io)): a folder with a `SKILL.md`. Cursor also loads `.claude/skills/` directly, so you can often write once and use everywhere.
 
 ---
 
@@ -212,11 +212,11 @@ When your skills + commands + hooks pile up, it's time to turn them into a plugi
 
 - **["Mastering Claude Code in 30 Minutes" — Anthropic](https://www.youtube.com/watch?v=AOfogJZ70OQ)** — official walkthrough incl. skills.
 - **["Claude Code Plugins Tutorial" — Leon van Zyl](https://www.youtube.com/watch?v=-KusSduAP1A)** — most comprehensive free video.
-- **[Official Anthropic Skill tutorial](https://claude.com/resources/tutorials/creating-your-first-skill)**
+- **[Official Anthropic Skill tutorial](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)**
 
 ## 📚 Read
 
-- 📘 [**Anthropic docs: Skills**](https://docs.claude.com/en/docs/claude-code/skills) — canonical reference.
+- 📘 [**Anthropic docs: Skills**](https://code.claude.com/docs/en/skills) — canonical reference.
 - 📘 [**Blake Crosley — Building Custom Skills for Claude Code**](https://blakecrosley.com/blog/building-custom-skills) — excellent walkthrough.
 - 📘 [**anthropics/skills** (GitHub)](https://github.com/anthropics/skills) — examples to remix.
 

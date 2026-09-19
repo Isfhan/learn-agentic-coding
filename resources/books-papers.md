@@ -8,14 +8,14 @@
 
 These ~10 pieces are referenced again and again across this roadmap.
 
-1. 📄 **[Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)** — the single best essay on agent design.
+1. 📄 **[Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)** — the single best essay on agent design.
 2. 📄 **[Anthropic — Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)** — required for MCP/tool authors.
-3. 📄 **[Anthropic — Multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)** — how orchestrator-worker patterns play out in practice.
+3. 📄 **[Anthropic — Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)** — how orchestrator-worker patterns play out in practice.
 4. 📄 **[Simon Willison — "Tools in a loop" (agents defined)](https://simonwillison.net/2025/May/22/tools-in-a-loop/)** — clearest 1-paragraph definition of an agent.
 5. 📄 **[Lance Martin — Context engineering](https://rlancemartin.github.io/2025/06/23/context_engineering/)** — foundational essay on the skill of 2026.
 6. 📄 **[ReAct: Synergizing Reasoning and Acting (Yao et al., 2022)](https://arxiv.org/abs/2210.03629)** — the paper every modern agent descends from.
 7. 📄 **[Lost in the middle (Liu et al., 2023)](https://arxiv.org/abs/2307.03172)** — why bigger context windows aren't the answer.
-8. 📄 **[OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)** — security canon.
+8. 📄 **[OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications)** — security canon.
 9. 📄 **[Hamel Husain — "Your AI product needs evals"](https://hamel.dev/blog/posts/evals/)** — eval gospel.
 10. 📄 **[Simon Willison — Prompt injection tag feed](https://simonwillison.net/tags/prompt-injection/)** — years of invaluable commentary.
 
@@ -25,9 +25,9 @@ These ~10 pieces are referenced again and again across this roadmap.
 
 - 📘 **[promptingguide.ai](https://www.promptingguide.ai/)** — community canonical reference.
 - 📄 **[Lilian Weng — Prompt Engineering](https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/)** — academic-quality overview.
-- 📄 **[Anthropic — Prompt engineering for Claude](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview)**
-- 📄 **[OpenAI Cookbook — Techniques to improve reliability](https://cookbook.openai.com/articles/techniques_to_improve_reliability)**
-- 📄 **[Claude Lab — Context Engineering guide](https://claudelab.net/en/articles/api-sdk/context-engineering-ai-agents-guide)**
+- 📄 **[Anthropic — Prompt engineering for Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)**
+- 📄 **[OpenAI Cookbook — Techniques to improve reliability](https://developers.openai.com/cookbook/articles/techniques_to_improve_reliability)**
+- 📄 **[Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)**
 
 ---
 
@@ -46,7 +46,7 @@ These ~10 pieces are referenced again and again across this roadmap.
 
 - 📄 **[LangChain — The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering)** — the 4 stacked loops: agent → verification → event-driven → hill-climbing.
 - 📄 **[LangChain — 3 Years of Graph Engineering with LangGraph](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph)** — nodes, edges, state; when to use graphs vs. free agent loops.
-- 📄 **[swyx — loopcraft: the art of stacking loops](https://www.latent.space/p/ainews-loopcraft-the-art-of-stacking)** — the essay that named the skill.
+- 📄 **[swyx — loopcraft: the art of stacking loops](https://www.latent.space/p/loopcraft)** — the essay that named the skill.
 - 📄 **[The New Stack — FDE is AI's hottest job](https://thenewstack.io/forward-deployed-engineer-fde-openai-google/)** — what forward deployed engineers do and how to become one.
 
 ---
@@ -55,7 +55,7 @@ These ~10 pieces are referenced again and again across this roadmap.
 
 - 📘 **[modelcontextprotocol.io spec](https://modelcontextprotocol.io/)** — the spec itself.
 - 📄 **[SynapseWire — MCP Practical Guide 2026](https://synapsewire.com/en/posts/mcp-agentic-ai-practical-guide-2026/)**
-- 📄 **[Calmops — Building AI Agents with MCP](https://calmops.com/ai/mcp-model-context-protocol-ai-agents-complete-guide-2026/)**
+- 📄 **[Model Context Protocol — Build an MCP server](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server)**
 - 📄 **[GitHub Docs — Enhancing Copilot with MCP](https://docs.github.com/copilot/tutorials/enhancing-copilot-agent-mode-with-mcp)**
 
 ---
@@ -94,7 +94,7 @@ The classics that keep mattering:
 
 ## 🔄 Stay current with research
 
-- **[ML Papers of the Week](https://github.com/dair-ai/ML-Papers-of-the-Week)** — weekly curated.
+- **[AI Papers of the Week](https://github.com/dair-ai/AI-Papers-of-the-Week)** — weekly curated.
 - **[arxiv-sanity-lite](https://arxiv-sanity-lite.com/)** — smart arXiv filter.
 - **[Import AI (Jack Clark)](https://jack-clark.net/)** — weekly policy + research digest.
 - **[Ahead of AI (Sebastian Raschka)](https://magazine.sebastianraschka.com/)** — rigorous monthly.

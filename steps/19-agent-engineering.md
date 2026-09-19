@@ -98,7 +98,7 @@ flowchart LR
 | You need compliance/approvals at fixed points | Every run looks different |
 | Reliability matters more than flexibility | Flexibility matters more than predictability |
 
-**Tie-in:** Step 17's prompt chaining and routing *are* tiny graphs. LangGraph (Step 17's framework table) is the most popular tool for building them.
+**Tie-in:** Step 17's prompt chaining and routing *are* tiny graphs. LangGraph (Step 16's framework table) is the most popular tool for building them.
 
 ---
 
@@ -156,7 +156,7 @@ You already have most of the toolkit:
 
 ## 🎥 Watch
 
-- **[Latent Space — "loopcraft: the art of stacking loops" (swyx)](https://www.latent.space/p/ainews-loopcraft-the-art-of-stacking)** — the essay that named the skill.
+- **[Latent Space — "loopcraft: the art of stacking loops" (swyx)](https://www.latent.space/p/loopcraft)** — the essay that named the skill.
 - **[LangChain YouTube](https://www.youtube.com/@LangChain)** — loop and graph engineering talks.
 
 ## 📚 Read

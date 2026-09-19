@@ -50,7 +50,7 @@ Then set the **publish directory** to `_site`.
 
 - **Hero** with animated orbs, grid background, and a live-typing `agent_loop.py` terminal card
 - **Tools marquee** (Cursor, Claude Code, Qwen, MCP servers, Spec Kit, OpenSpec, …)
-- **The big picture** — six thesis cards
+- **The big picture** — seven thesis cards
 - **Four phases** (Foundations · Operator · Extender · Architect) color-coded
 - **All 21 steps** rendered from a single JS array — easy to update
 - **Role tracks** — 8 in-demand 2026–2027 roles with per-step mappings

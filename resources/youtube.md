@@ -14,8 +14,8 @@
 | **[3Blue1Brown](https://www.youtube.com/@3blue1brown)** | Best visual math/ML explanations | *"But what is a GPT?"* |
 | **[Fireship](https://www.youtube.com/@Fireship)** | Hot-take, 100-second dev updates | Any "AI coding" comparison |
 | **[Matt Pocock](https://www.youtube.com/@mattpocockuk)** | Clear, dev-focused AI & TS | Latest Cursor/Claude Code video |
-| **[AI Engineer (swyx)](https://www.youtube.com/@aiengineerfoundation)** | Talks from the top conference | Any keynote |
-| **[Latent Space Podcast](https://www.youtube.com/@latentspacepodcast)** | Weekly deep-dives with builders | Any recent agent-focused episode |
+| **[AI Engineer (swyx)](https://www.youtube.com/@aiDotEngineer)** | Talks from the top conference | Any keynote |
+| **[Latent Space Podcast](https://www.youtube.com/@LatentSpaceTV)** | Weekly deep-dives with builders | Any recent agent-focused episode |
 | **[Sam Witteveen](https://www.youtube.com/@samwitteveenai)** | Hands-on tutorials for every new framework | Latest agent framework |
 | **[AI Jason / 1littlecoder / AI LABS / Chase AI](https://www.youtube.com/)** | Prolific hands-on creators — search names | Any "Cursor tutorial 2026" |
 
