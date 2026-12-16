@@ -36,9 +36,9 @@ Rules are how you teach it — once — so you never have to repeat yourself.
 
 ```mermaid
 flowchart LR
-    U[User rules<br/>Cursor Settings → Rules<br/>~/.claude/CLAUDE.md] -->|applied first| X[Every session]
+    U[User rules<br/>Grok Build Settings → Rules<br/>~/.claude/CLAUDE.md] -->|applied first| X[Every session]
     P[Project rules<br/>.cursor/rules/<br/>./AGENTS.md] -->|applied for this repo| X
-    T[Team rules<br/>Cursor dashboard /<br/>shared plugin] -->|organization policy| X
+    T[Team rules<br/>Grok Build dashboard /<br/>shared plugin] -->|organization policy| X
     X --> Y[Agent behavior]
 ```
 
@@ -55,7 +55,7 @@ flowchart LR
 **The single best 2026 convention:** put a file named `AGENTS.md` at your repo root.
 
 - Claude Code reads `CLAUDE.md` instead — add `@AGENTS.md` to your `CLAUDE.md` to import it.
-- Cursor reads it (and `.cursor/rules/` also).
+- Grok Build (formerly Cursor) reads it (and `.cursor/rules/` in the desktop app; the TUI also reads `.grok/rules/`).
 - OpenAI Codex reads it.
 - Aider reads it when you add `read: AGENTS.md` to `.aider.conf.yml`; Cline reads it natively.
 - Any future tool *should* read it too.
@@ -120,7 +120,7 @@ Always run: `pnpm typecheck && pnpm test && pnpm lint`.
 
 ## 4. How to write rules that *don't* get ignored
 
-Anthropic and Cursor have both published research on this. Consistent findings:
+Anthropic and the Grok Build (formerly Cursor) team have both published research on this. Consistent findings:
 
 1. **Keep under ~500 lines total** across all rule files. More and the model downweights them.
 2. **Use concrete examples, not abstract principles.** "Follow our error style — see `src/errors.ts:12`" beats "follow best practices."
@@ -145,7 +145,7 @@ People conflate these. Here's the crisp difference:
 | Thing | When it loads | Contains | Example |
 |-------|---------------|----------|---------|
 | **Rule** | Automatically, based on scope/globs | Instructions the agent should always follow | "Use Biome not ESLint" |
-| **Memory** (Cursor Memories, Claude memory where enabled) | Automatically, cross-session | Facts the agent has *learned* about you | "User prefers `fn` over `function`" |
+| **Memory** (Claude memory, Grok Build TUI memory where enabled) | Automatically, cross-session | Facts the agent has *learned* about you | "User prefers `fn` over `function`" |
 | **Skill** | Loaded on demand when task matches | Step-by-step how-to + optional scripts | How to publish a release |
 | **Command** (slash-command) | Explicitly invoked (`/foo`) | A saved prompt you run often | `/review` = "review the last commit" |
 
@@ -159,9 +159,9 @@ People conflate these. Here's the crisp difference:
 
 ## 🎥 Watch
 
-- **[Cursor docs: Rules](https://cursor.com/docs/context/rules)** — official rules reference.
+- **[Grok Build docs: Rules](https://cursor.com/docs/context/rules)** — official rules reference (formerly Cursor docs; redirects into Grok Build docs).
 - **["The AGENTS.md convention explained"](https://www.youtube.com/results?search_query=AGENTS.md+convention+tutorial)** — search recent videos.
-- **[Theodoros Kokosioulis — Cursor rules complete guide](https://theodoroskokosioulis.com/blog/cursor-rules-commands-skills-hooks-guide/)** — clearest written deep dive.
+- **[Theodoros Kokosioulis — Cursor/Grok Build rules complete guide](https://theodoroskokosioulis.com/blog/cursor-rules-commands-skills-hooks-guide/)** — clearest written deep dive; paths still apply.
 
 ## 📚 Read
 
@@ -176,7 +176,7 @@ People conflate these. Here's the crisp difference:
 In a real project:
 
 1. Write an `AGENTS.md` using the template above. Adapt every section to *your* project.
-2. Copy the same content to `.cursor/rules/project.mdc` with `alwaysApply: true`, for Cursor compatibility. (Yes, duplication for now — the tools will converge.)
+2. Copy the same content to `.cursor/rules/project.mdc` with `alwaysApply: true`, for Grok Build (formerly Cursor) desktop compatibility. (Yes, duplication for now — the tools will converge. The TUI also reads `AGENTS.md`.)
 3. Open a fresh agent session and ask: *"What is this project?"* — verify the agent's summary matches reality.
 4. Ask it to add a trivial new feature (a new `/health` endpoint). Did it follow all your conventions without being told?
 5. Commit to git. Your future self (and teammates) will thank you.

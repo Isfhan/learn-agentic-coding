@@ -7,7 +7,7 @@
 ## 🥉 Bronze — beginner (finish in an afternoon each)
 
 ### B1 · "Commit-coach" slash command
-Build a Claude Code / Cursor slash command `/commit` that:
+Build a Claude Code / Grok Build (formerly Cursor) slash command `/commit` that:
 - Reads `git diff --staged`.
 - Writes a conventional-commit message that matches your team's style.
 - Copies it to clipboard (use `pbcopy` / `clip.exe`).
@@ -49,12 +49,12 @@ Pick any tiny feature (e.g. a `/commit` slash command or a Markdown link checker
 - Commit `spec.md`, `plan.md`, and `tasks.md` **alongside** the code.
 
 **Path B — [OpenSpec](https://github.com/Fission-AI/OpenSpec) (brownfield, existing repo)**
-- `npm install -g @fission-ai/openspec@latest && openspec init` in an existing repo.
-- `/opsx:propose <change-name>` — generate proposal + spec delta + design + tasks.
+- `npm install -g @fission-ai/openspec@latest && openspec init` in an existing repo (OpenSpec 2.x installs skills in `.agents/skills/`; use `--scope project` to commit them).
+- `/openspec-propose <change-name>` (Codex: `$openspec-propose`) — generate proposal + spec delta + design + tasks.
 - Review and edit `openspec/changes/<name>/` before implementing.
-- `/opsx:apply` — let the agent implement.
-- `/opsx:verify` — check code against the spec delta.
-- `/opsx:archive` — merge the delta into `openspec/specs/`.
+- `/openspec-apply-change` — let the agent implement.
+- `/openspec-verify-change` — check code against the spec delta (if enabled in your profile).
+- `/openspec-archive-change` — merge the delta into `openspec/specs/`.
 
 Either path: map each acceptance criterion to 1 eval (Step 14).
 
@@ -169,7 +169,7 @@ When you publish, include:
 4. **Install in one command** (`npx mything` or `uvx mything`).
 5. **Screenshots** in the README of the tool in action.
 6. **A tweet** announcing it with: problem → video → link → ask for feedback.
-7. **Cross-post** to r/LocalLLaMA (if local), r/ClaudeAI (if Claude-adjacent), r/cursor (if Cursor-adjacent), dev.to.
+7. **Cross-post** to r/LocalLLaMA (if local), r/ClaudeAI (if Claude-adjacent), r/cursor (the Grok Build community, formerly Cursor), dev.to.
 
 ---
 

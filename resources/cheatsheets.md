@@ -16,7 +16,7 @@ while not done:
 
 ---
 
-## 🔤 Vocab in 12 lines
+## 🔤 Vocab in 13 lines
 
 | Term | One-line |
 |------|---------|
@@ -32,6 +32,7 @@ while not done:
 | **Hook** | Script that runs around agent events (pre/post). |
 | **Subagent** | Child agent with its own context window. |
 | **Eval** | A test case for an AI system. |
+| **Code Mode** | Agent writes one script that calls many tools; only the distilled result returns to context. |
 
 ---
 
@@ -68,7 +69,7 @@ pnpm typecheck && pnpm test && pnpm lint
 
 ---
 
-## ⚙️ MCP config snippet (Cursor / Claude both)
+## ⚙️ MCP config snippet (Grok Build / Claude both)
 
 ```json
 {
@@ -141,8 +142,8 @@ See `example.md`.
 prompts:
   - 'Write {{language}} code to {{task}}. Return code only.'
 providers:
-  - anthropic:claude-sonnet-5
-  - openai:gpt-5.6
+  - anthropic:claude-sonnet-5-5
+  - openai:gpt-6.3-astra
 tests:
   - vars: { language: Python, task: "reverse a string" }
     assert:
@@ -154,7 +155,7 @@ tests:
 
 ---
 
-## ⌨️ Cursor hotkeys
+## ⌨️ Grok Build (formerly Cursor) hotkeys
 
 | Keys | Action |
 |------|--------|
@@ -173,9 +174,13 @@ tests:
 | `/init` | Scaffold `CLAUDE.md` |
 | `/clear` | Reset context |
 | `/compact` | Summarize context |
-| `/model` | Switch model mid-session |
+| `/model` | Switch model mid-session (Opus 5.5 default) |
 | `/plugin` | Manage plugins |
+| `/remote-control` | Continue local session from phone/browser |
+| `/background` · `/fork` | Send work to background / branch a copy |
 | `/review` (custom) | Example of your own command |
+
+> Code Mode (experimental): set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in an interactive terminal session (v2.1.323+).
 
 ---
 

@@ -26,9 +26,10 @@ The newest ops discipline: **running agents in production**. Agents fail differe
 | US salary | $185K–$320K base (+$40K–$120K equity at growth-stage) |
 | Premium vs ML engineers | 15–20%+ |
 | Entry path | SRE/DevOps/backend engineers pivot in ~2–3 months |
+| Q4 2026 check | AgenticCareers.co: 2,759 open agentic roles across 830 companies; median disclosed pay $242.5K (Dec 2026) |
 | 2027 outlook | AgentOps becomes a standard enterprise function; converges with MLOps/LLMOps |
 
-Sources: The AI Career Lab 2026 guide, Futurum Group, Stanford AI Index (Sep 2026).
+Sources: The AI Career Lab 2026 guide, Futurum Group, Stanford AI Index, AgenticCareers.co (Dec 2026).
 
 ---
 

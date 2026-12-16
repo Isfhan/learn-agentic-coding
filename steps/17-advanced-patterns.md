@@ -146,7 +146,7 @@ Two-phase version of ReAct:
 1. **Planner** writes a complete plan upfront.
 2. **Executor** runs the plan, perhaps with re-planning on failure.
 
-**Example:** Aider's "architect mode"; Cursor's Plan mode + Agent mode combo.
+**Example:** Aider's "architect mode"; Grok Build's (formerly Cursor's) Plan mode + Agent mode combo.
 **When:** complex tasks where upfront reasoning saves downstream loops.
 
 ---
@@ -179,7 +179,7 @@ Agent planning → ⛔ pause for user "go?" → execute plan
 
 ## Production-style "agentic IDE" pattern
 
-Combining patterns you'll see in Cursor/Claude Code:
+Combining patterns you'll see in Grok Build/Claude Code:
 
 ```mermaid
 flowchart LR

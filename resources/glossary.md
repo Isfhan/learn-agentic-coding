@@ -17,7 +17,11 @@ Use this glossary when a lesson uses a new AI or software term. The roadmap keep
 
 - **Agent:** An LLM plus tools plus a loop. It reads context, chooses a tool, observes the result, and keeps going until done.
 - **Tool calling:** The model asks to run an external action, such as reading a file, searching the web, or calling an API.
+- **Rule:** Persistent, always-on instructions for an agent in a project or for a user.
+- **Skill:** A reusable, version-controlled package of instructions (usually a folder with `SKILL.md` plus optional scripts) that an agent loads on demand.
+- **Hook:** A script or prompt-based check that runs before or after agent events (for example, formatting after every edit or blocking dangerous shell commands).
 - **Subagent:** A smaller agent started by a parent agent for a focused task, such as code review or repo exploration.
+- **Code Mode:** A pattern where the model writes one short program that calls several tools in a sandbox and returns only the distilled result, instead of one raw tool result per turn.
 - **HITL (human-in-the-loop):** A person must approve risky actions before the agent continues.
 - **Orchestration:** Coordinating several tools or agents so each one handles a clear part of the work.
 - **Loop engineering:** Designing the cycles (repeated rounds) an agent runs in — and the stop rules (limits on iterations, cost, or time) that keep those cycles from running forever.
@@ -29,6 +33,7 @@ Use this glossary when a lesson uses a new AI or software term. The roadmap keep
 - **Node:** One unit of work in a graph: fixed code, a single LLM call, or a whole agent with its own internal loop.
 - **Edge:** A connection in a graph that says "what happens next" — fixed, or conditional (a router decides at runtime).
 - **Harness engineering:** Building the whole shell around the model: context, tools, memory, and permissions.
+- **Spec-driven development (SDD):** Writing and versioning a precise specification before code, then having the agent implement and verify against that spec.
 - **Cognitive architecture:** The fixed structure of an agent system (the graph, memory, and loops) — the "brain wiring" you design, as opposed to the model inside it.
 - **LLM-as-judge:** Using one LLM to grade another LLM's output; a common checker in the verification loop.
 - **Compaction:** Squeezing conversation history into a shorter summary so a long agent run fits the context window.
@@ -45,9 +50,12 @@ Use this glossary when a lesson uses a new AI or software term. The roadmap keep
 ## Tools And Protocols
 
 - **MCP (Model Context Protocol):** A standard way for AI tools to connect to external tools, data, and prompts.
-- **MCP host:** The app you use, such as Cursor, Claude Code, or Copilot.
+- **MCP host:** The app you use, such as Grok Build (formerly Cursor), Claude Code, or Copilot.
 - **MCP client:** The part of the host that speaks to one MCP server.
 - **MCP server:** A separate process that exposes tools, resources, or prompts to an AI host.
+- **Stateless MCP (2026-07-28):** The current MCP revision: no `initialize` handshake or session ID; each request carries its protocol version, client info, and capabilities in `_meta`.
+- **MCP Apps:** An MCP extension that lets a server render UI (forms, pickers, dashboards) inside a compatible client.
+- **Tasks (MCP extension):** An MCP extension for long-running work that returns a task handle the client can track and reconnect to.
 - **JSON-RPC:** A simple message format where one program calls a method on another program using JSON.
 - **stdio (standard input/output):** A local process talks through text streams instead of a network port.
 - **SSE (server-sent events):** A way for a server to push updates to a client over HTTP.

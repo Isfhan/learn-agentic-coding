@@ -13,7 +13,7 @@ Context engineering is widely treated as a **breakout AI skill of 2026** (a skil
 - Why bigger context windows did **not** solve the context problem.
 - The **4 failure modes** that break agents.
 - The **Write / Select / Compress / Isolate** pattern.
-- 8 concrete context-engineering moves you can apply today.
+- 9 concrete context-engineering moves you can apply today (including Code Mode).
 
 ---
 
@@ -32,7 +32,7 @@ They're complementary. **Prompt engineering is a subset of context engineering.*
 
 ## 2. The "bigger window" fallacy
 
-Models in September 2026 support 1M+ tokens on frontier models (`claude-opus-5`, `gpt-6`, `gemini-3.8-flash`). Problem solved, right?
+Models in December 2026 support 1M+ tokens on frontier models (`claude-opus-5-5`, `gpt-6.3-astra`, `gemini-4-neon`). Problem solved, right?
 
 No. Bigger context increases capacity, but it does not guarantee attention, relevance, or correctness. Long prompts are vulnerable to **lost in the middle** behavior, where details buried inside a large context are easier for the model to miss. In practice, a focused context with the right files and facts often beats a bloated context full of stale logs, unrelated files, and old conversation history.
 
@@ -82,12 +82,12 @@ Pull it back in only when needed.
 ### 2. Select — retrieve only what's relevant
 Before every step, ask: *"What does the model actually need right now?"* Pull that. Leave the rest.
 
-This is what tools like Aider's "repo map," **RAG (retrieval-augmented generation: fetching relevant documents before answering)**, and `@file` references in Cursor do.
+This is what tools like Aider's "repo map," **RAG (retrieval-augmented generation: fetching relevant documents before answering)**, and `@file` references in Grok Build (formerly Cursor) do.
 
 ### 3. Compress — summarize before context overflows
 At a checkpoint (e.g., after finishing a phase), compact the history:
 - Claude Code has `/compact`.
-- Cursor automatically summarizes old turns (you can trigger too).
+- Grok Build automatically summarizes old turns (you can trigger too); Codex and OpenCode compact with prompt caching in mind.
 - Or do it manually: *"Summarize everything we've done so far into 10 bullet points. I'll start a fresh chat from that."*
 
 ### 4. Isolate — scope into sub-agents
@@ -95,7 +95,7 @@ Move noisy exploration into a subagent (Step 12). Only its summary returns.
 
 ---
 
-## 5. 8 concrete moves (copy-paste into your habits)
+## 5. 9 concrete moves (copy-paste into your habits)
 
 ### Move 1 — Start fresh sessions often
 A new chat is *free cleanup*. Multi-hour sessions are a warning sign that the context may be too messy.
@@ -120,6 +120,9 @@ Exposing 40 MCP tools = 40 tool descriptions in every turn's context. Only enabl
 
 ### Move 8 — Measure & iterate
 Log turn-by-turn token counts. When quality drops, usually the cause is a context spike in the last 3 turns.
+
+### Move 9 — Use Code Mode for noisy multi-step tool work
+In late 2026, Claude Code (experimental, `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), Codex, and OpenCode added **Code Mode**: instead of every raw tool result entering the context one round trip at a time, the model writes a short script that chains tool calls in a sandbox and returns only the distilled result. Intermediate data never enters the model's context. Good fits: multi-step read-filter-read chains over logs, search results, or MCP servers. Bad fits: single actions or sensitive writes that need per-call approval. Vendor benchmarks claim large token reductions on chained workflows (Anthropic cites ~150K → ~2K tokens on one example); measure on your own tasks and check the security trade-offs in [Step 15](./15-security-safety.md).
 
 ---
 
@@ -160,6 +163,8 @@ Every time you think "ugh, I explained that three times" — that's a missing ru
 
 - 📄 [**ToolHalla — Context Engineering for AI Agents, Complete Guide 2026**](https://toolhalla.ai/blog/context-engineering-ai-agents-2026) — comprehensive.
 - 📄 [**Lance Martin — "Context engineering"**](https://rlancemartin.github.io/2025/06/23/context_engineering/) — foundational essay.
+- 📄 [**Arize — Code Mode: why your agent should write code instead of calling tools**](https://arize.com/blog/code-mode) — the late-2026 context-saving pattern.
+- 📘 [**Claude Code Code Mode docs**](https://code.claude.com/docs/en/code-mode) — how it works in practice.
 - 📄 [**Claude Lab — Complete Guide to Context Engineering**](https://claudelab.net/en/articles/api-sdk/context-engineering-ai-agents-guide)
 - 📄 [**Design.dev — Context Engineering Guide**](https://design.dev/guides/context-engineering/)
 - 📄 [**"Lost in the middle" paper (Liu et al.)**](https://arxiv.org/abs/2307.03172) — the research underpinning all this.
@@ -179,7 +184,7 @@ Every time you think "ugh, I explained that three times" — that's a missing ru
 3. **Compress** — `/compact` halfway, or start a fresh chat with a handoff summary.
 4. **Isolate** — exploration in a subagent.
 
-Compare time, quality, token cost. Log the delta.
+Compare time, quality, token cost. Log the delta. If your tool supports Code Mode (Claude Code experimental, Codex, OpenCode), run one noisy multi-step task with and without it and compare token usage.
 
 ---
 

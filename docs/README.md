@@ -49,7 +49,8 @@ Then set the **publish directory** to `_site`.
 ## What's inside
 
 - **Hero** with animated orbs, grid background, and a live-typing `agent_loop.py` terminal card
-- **Tools marquee** (Cursor, Claude Code, Qwen, MCP servers, Spec Kit, OpenSpec, …)
+- **Tools marquee** (Grok Build, Claude Code, Codex, Qwen Code, OpenCode, Kimi Code, MCP servers, Spec Kit, OpenSpec, …)
+- **Frontier models** card row (OpenAI, Anthropic, Google, xAI/Meta, open weights, MCP — last verified December 2026)
 - **The big picture** — seven thesis cards
 - **Four phases** (Foundations · Operator · Extender · Architect) color-coded
 - **All 21 steps** rendered from a single JS array — easy to update
@@ -62,7 +63,7 @@ All reader links use paths relative to `read.html` (e.g. `steps/00-introduction.
 
 ## Updating content
 
-Almost everything is declarative. To update the step list, edit the `steps` array near the bottom of `index.html`:
+Almost everything is declarative. To update the step list, edit the `steps` array near the bottom of `index.html`. Model cards live in the `MODELS` section, and role cards in the `ROLE TRACKS` section — update their "Last verified" labels and figures together with `README.md` and `ROLE` docs.
 
 ```js
 const steps = [

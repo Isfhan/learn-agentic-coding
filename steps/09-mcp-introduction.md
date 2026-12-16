@@ -20,9 +20,9 @@ This is the single most important piece of plumbing in the entire AI stack. Gett
 Before MCP, every AI app reinvented the wheel:
 
 ```
-Cursor  ⇄  GitHub API (custom integration)
-Cursor  ⇄  Postgres    (custom integration)
-Cursor  ⇄  Slack       (custom integration)
+Grok Build ⇄ GitHub API (custom integration)
+Grok Build ⇄ Postgres    (custom integration)
+Grok Build ⇄ Slack       (custom integration)
 
 Claude  ⇄  GitHub API (different custom integration)
 Claude  ⇄  Postgres    (different custom integration)
@@ -39,19 +39,19 @@ N agents × M tools = N×M integrations. Chaos.
 One protocol. Any client. Any server.
 
 ```
-       Cursor ─┐
-       Claude ─┼──  MCP (JSON-RPC)  ──┬─ GitHub MCP server
-       Copilot─┘                       ├─ Postgres MCP server
-                                       └─ Slack MCP server
+       Grok Build ─┐
+       Claude Code ─┼── MCP (JSON-RPC) ──┬─ GitHub MCP server
+       Copilot ────┘                     ├─ Postgres MCP server
+                                         └─ Slack MCP server
 ```
 
 N + M integrations. Sanity.
 
 > 🧠 **The analogy everyone uses:** MCP is the **USB-C of AI**. One port (protocol), many devices (data sources). **JSON-RPC** means the client and server send JSON messages that say “call this method with these arguments.”
 
-Anthropic open-sourced MCP in late 2024. By September 2026, it has broad support across major AI tooling, including Anthropic, OpenAI, Google, GitHub, and many developer tools.
+Anthropic open-sourced MCP in late 2024. By December 2026, it has broad support across major AI tooling, including Anthropic, OpenAI, Google, GitHub, xAI, and many developer tools.
 
-> **Current status:** MCP `2026-07-28` (shipped July 2026) made the protocol stateless — no `initialize` handshake, no `Mcp-Session-Id` header. Existing `2025-11-25` servers keep working; migrate once your clients support the new spec. See [modelcontextprotocol.io](https://modelcontextprotocol.io/).
+> **Current status (December 2026):** MCP `2026-07-28` is the current specification. It made the protocol stateless — no `initialize` handshake, no `Mcp-Session-Id` header — and added a formal **extensions** framework, **MCP Apps** (server-rendered UI), the **Tasks** extension for long-running work, cacheable `tools/list` results, and stronger OAuth/OIDC authorization. The next spec release was moved to **late March 2027** (SEP-3398) under a twice-a-year cadence. Existing `2025-11-25` servers keep working; migrate once your clients support `2026-07-28`. SDK v2 is the stable line (TS v2.5.0, Dec 2026; Python `mcp` 2.x). See [modelcontextprotocol.io](https://modelcontextprotocol.io/).
 
 ---
 
@@ -85,7 +85,7 @@ flowchart LR
 
 | Component | What it is |
 |-----------|-----------|
-| **Host** | The application the user interacts with (Cursor, Claude Code, Copilot). |
+| **Host** | The application the user interacts with (Grok Build, Claude Code, Copilot, Codex). |
 | **Client** | The piece of the host that speaks MCP. One per connected server. |
 | **Server** | A separate process exposing tools/resources/prompts over MCP. |
 
@@ -124,11 +124,20 @@ A `sql-helper` server exposes a prompt called `optimize-query` that takes a SQL 
 
 > Most people think "MCP" == "tools". Tools are the most common and useful primitive, but don't forget resources and prompts.
 
+### Extensions (new in 2026-07-28)
+
+The 2026-07-28 revision moved optional capabilities out of the core protocol into independently versioned **extensions**:
+
+- **MCP Apps** — servers can expose UI resources (forms, pickers, dashboards) that compatible clients render inside the conversation. Antigravity v2.34+ and the v2 TS SDK support them.
+- **Tasks** — long-running work is modeled as a task handle a client can track and reconnect to, instead of holding one request open.
+
+Clients opt into extensions, so keep a server's core tools working even when no extension is negotiated.
+
 ---
 
 ## 5. Using MCP servers today (no coding yet)
 
-### In Cursor — `.cursor/mcp.json`
+### In Grok Build (formerly Cursor) — `.cursor/mcp.json`
 
 ```json
 {
@@ -152,7 +161,7 @@ A `sql-helper` server exposes a prompt called `optimize-query` that takes a SQL 
 }
 ```
 
-Restart Cursor. Ask your agent: *"Find every open PR on the `myorg/myrepo` repo and summarize them."* — it now has a `github` tool available.
+Restart Grok Build. Ask your agent: *"Find every open PR on the `myorg/myrepo` repo and summarize them."* — it now has a `github` tool available.
 
 **Security note:** Do not commit real tokens in `.cursor/mcp.json`. Put secrets in environment variables, use read-only tokens when possible, and give every MCP server the smallest permission set it needs.
 
@@ -163,7 +172,7 @@ claude mcp add github npx -y @modelcontextprotocol/server-github
 claude mcp list
 ```
 
-Or edit `.mcp.json` (project scope) or `~/.claude.json` (user scope) directly. Same `mcpServers` format as Cursor's file.
+Or edit `.mcp.json` (project scope) or `~/.claude.json` (user scope) directly. Same `mcpServers` format as Grok Build's file. Claude Code can also add a remote MCP server as a claude.ai connector with `claude mcp add --web` (Dec 2026).
 
 ---
 
@@ -208,6 +217,7 @@ Community-maintained registry: **[mcp.so](https://mcp.so/)** — hundreds of ser
 ## 📚 Read
 
 - 📘 [**modelcontextprotocol.io**](https://modelcontextprotocol.io/) — official spec + docs. Start here.
+- 📄 [**MCP 2026-07-28 specification release**](https://blog.modelcontextprotocol.io/posts/2026-07-28/) — stateless core, extensions, authorization changes.
 - 📘 [**MCP transports**](https://modelcontextprotocol.io/specification/latest) — current stdio and Streamable HTTP details.
 - 📘 [**modelcontextprotocol/servers** (GitHub)](https://github.com/modelcontextprotocol/servers) — official servers to learn from.
 - 📘 [**mcp.so**](https://mcp.so/) — community registry of 100s of servers.
@@ -218,8 +228,8 @@ Community-maintained registry: **[mcp.so](https://mcp.so/)** — hundreds of ser
 
 ## ✍️ Exercise (45 min)
 
-1. Add the **filesystem**, **github**, and **fetch** servers to your Cursor (or Claude Code) config.
-2. Restart. Verify they show up (`claude mcp list` or Cursor Settings → MCP).
+1. Add the **filesystem**, **github**, and **fetch** servers to your Grok Build (or Claude Code) config.
+2. Restart. Verify they show up (`claude mcp list` or Grok Build Settings → MCP).
 3. Give the agent these tasks, one per new chat:
    - *"Summarize the top 5 open issues in `modelcontextprotocol/servers`."* (tests `github`)
    - *"Fetch https://modelcontextprotocol.io and tell me the headline."* (tests `fetch`)

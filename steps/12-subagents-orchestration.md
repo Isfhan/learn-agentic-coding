@@ -10,7 +10,7 @@ Single-agent mode tops out somewhere around "refactor one module." Real projects
 
 - What a subagent is, and what it costs.
 - Three orchestration patterns: **Router**, **Pipeline**, **Swarm**.
-- Built-in subagents in Cursor and Claude Code.
+- Built-in subagents in Grok Build (formerly Cursor), Claude Code, Codex, and OpenCode.
 - When (and when *not*) to delegate.
 
 ---
@@ -47,7 +47,7 @@ Result: the parent stays focused, and the child can dive deep without polluting.
 
 ## 2. Built-in subagents (2026)
 
-Cursor and Claude Code both ship built-in subagents (September 2026); names and coverage differ slightly by tool:
+Grok Build (formerly Cursor) and Claude Code both ship built-in subagents (December 2026); names and coverage differ slightly by tool:
 
 | Subagent | What it's for | Mode |
 |----------|---------------|------|
@@ -56,11 +56,13 @@ Cursor and Claude Code both ship built-in subagents (September 2026); names and 
 | **generalPurpose** | Full-power sub-agent for multi-step tasks | write-capable |
 | **browser** | Navigate web pages, fill forms, test UIs | via MCP |
 
-> **Custom subagents:** You can also define your own in `.cursor/agents/` (Cursor) or `.claude/agents/` (Claude Code) with custom prompts, models, and tool access. Names like `postgres-migrator` or `reviewer` in recipes below refer to *custom* subagents you define — not built-ins.
+> **Custom subagents:** You can also define your own in `.cursor/agents/` (Grok Build desktop) or `.claude/agents/` (Claude Code) with custom prompts, models, and tool access. Codex uses TOML files in `.codex/agents/` (built-ins: `default`, `worker`, `explorer`). Names like `postgres-migrator` or `reviewer` in recipes below refer to *custom* subagents you define — not built-ins.
+
+> **Other tools (Dec 2026):** Codex CLI subagents are on by default (spawned on request or via `AGENTS.md`/skills; use `/subagents` to switch threads). OpenCode 2.3+ runs subagents in the background by default and lets them use a different model from the parent.
 
 ### How to invoke
 
-In Cursor or Claude Code, just *ask*:
+In Grok Build or Claude Code, just *ask*:
 
 > "Use the **explore** subagent to find every place we call our deprecated `oldApi` helper. Summarize the patterns and suggest a migration order."
 
@@ -69,7 +71,7 @@ The agent spawns the subagent, waits for its summary, and continues.
 ### Foreground vs. background (async)
 
 - **Foreground** — blocks until the subagent finishes. Use for sequential tasks.
-- **Background (async)** — returns immediately; the subagent runs in parallel. Use `/multitask` in Cursor to fan out work across multiple async subagents.
+- **Background (async)** — returns immediately; the subagent runs in parallel. Use `/multitask` in Grok Build (formerly Cursor) to fan out work across multiple async subagents; OpenCode runs background subagents by default.
 
 Subagents can now spawn their own subagents (nesting). You can launch many in parallel if the work is independent. Massive speedup — but watch token cost.
 
@@ -193,12 +195,12 @@ Each subagent is a **new LLM conversation** with its own system prompt, rules, a
 ## 🎥 Watch
 
 - **[Anthropic — Multi-agent systems talk](https://www.youtube.com/results?search_query=anthropic+multi+agent+systems)**
-- **[Cursor subagents walkthrough](https://www.youtube.com/results?search_query=cursor+subagents+tutorial)**
+- **[Grok Build subagents walkthrough](https://www.youtube.com/results?search_query=grok+build+subagents+tutorial)**
 - **[Claude Code subagents deep dive](https://www.youtube.com/results?search_query=claude+code+subagents)**
 
 ## 📚 Read
 
-- 📘 [**Cursor docs — Subagents**](https://cursor.com/docs/subagents)
+- 📘 [**Grok Build docs — Subagents**](https://cursor.com/docs/subagents) (formerly Cursor docs; redirects)
 - 📘 [**Anthropic — Multi-agent research**](https://www.anthropic.com/engineering/multi-agent-research-system) — legendary read.
 - 📘 [**LangGraph — multi-agent patterns**](https://langchain-ai.github.io/langgraph/concepts/multi_agent/) — cross-framework patterns, applicable beyond LangGraph.
 

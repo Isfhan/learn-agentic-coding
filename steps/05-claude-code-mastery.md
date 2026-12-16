@@ -2,7 +2,7 @@
 
 > **⏱️ Time:** ~3 hours · **Prereq:** Step 04 · Claude Code installed (`npm i -g @anthropic-ai/claude-code`) · **Best for:** FDE, AI Engineer (terminal-native work)
 
-Claude Code is a terminal-native agent. Pair it with Cursor and you become dangerous.
+Claude Code is a terminal-native agent. Pair it with Grok Build (formerly Cursor) and you become dangerous.
 
 ---
 
@@ -10,7 +10,10 @@ Claude Code is a terminal-native agent. Pair it with Cursor and you become dange
 
 - The full Claude Code surface area: **commands, slash-commands, plugins, skills, subagents, hooks, MCP.**
 - How to scope it to a project with `CLAUDE.md` / `AGENTS.md`.
-- How to use it for workflows Cursor isn't great at: **long-running refactors**, **unattended tasks**, **multi-repo work**.
+- How to use it for workflows a GUI-first agent isn't great at: **long-running refactors**, **unattended tasks**, **multi-repo work**.
+- The late-2026 additions: **Code Mode** (experimental), **Remote Control**, `/background`, `/fork`, and the desktop **Browser pane**.
+
+> **Version check (December 2026):** the **v2.1.339** release (Dec 7, 2026) added AOT binaries, Haiku 5.5 on Bedrock/Vertex/Foundry, and Remote Control/`/background`/`/fork` support in Code Mode. Claude Opus 5.5 is the default in Claude Code; Sonnet 5.5, Haiku 5.5, and Fable 5.2 are selectable with `/model`.
 
 ---
 
@@ -59,7 +62,7 @@ TypeScript 5, Node 20, Fastify, Prisma + Postgres, Vitest.
 3. After edits, run typecheck + tests before claiming done.
 ```
 
-> 🧠 The `AGENTS.md` convention is becoming cross-tool: Claude Code, Codex, and Cursor all read it natively. Some OSS tools (Aider, Cline) can be configured to include it — check each tool's docs.
+> 🧠 The `AGENTS.md` convention is becoming cross-tool: Claude Code, Codex, and Grok Build (formerly Cursor) all read it natively. Some OSS tools (Aider, Cline) can be configured to include it — check each tool's docs.
 
 ---
 
@@ -72,8 +75,11 @@ Frequently used:
 - `/clear` — reset context (start fresh — you'll do this often).
 - `/compact` — summarize & compress context when it's getting full.
 - `/memory` — view and edit your `CLAUDE.md` memory files.
-- `/model` — switch between Haiku / Sonnet / Opus / Fable mid-session (e.g., `claude-sonnet-5`, `claude-opus-5`, `claude-fable-5-1`).
+- `/model` — switch between Haiku / Sonnet / Opus / Fable mid-session (e.g., `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5-2`, `claude-haiku-5-5`).
 - `/plugin` — manage plugins.
+- `/remote-control` — continue this local session from your phone or browser.
+- `/background` — hand the current work to a background session; `/fork` — branch a copy of the conversation.
+- `/usage` — see plan and session usage; `/access` — manage access/permissions (new in v2.1.335).
 
 ### Custom slash commands
 
@@ -153,7 +159,7 @@ More in [Step 12](./12-subagents-orchestration.md).
 
 ## 6. Hooks
 
-Like Cursor's, but config lives in `.claude/settings.json` (project) or `~/.claude/settings.json` (user), under the `hooks` key.
+Like Grok Build's (formerly Cursor's), but config lives in `.claude/settings.json` (project) or `~/.claude/settings.json` (user), under the `hooks` key.
 
 ```json
 {
@@ -192,7 +198,7 @@ claude mcp add github -- npx -y @modelcontextprotocol/server-github
 claude mcp list
 ```
 
-Or edit your project's `.mcp.json` (project scope) or `~/.claude.json` (user scope) directly. Same servers work in Claude Code, Cursor, and Copilot — that's the whole point of MCP.
+Or edit your project's `.mcp.json` (project scope) or `~/.claude.json` (user scope) directly. Same servers work in Claude Code, Grok Build, and Copilot — that's the whole point of MCP. Since December 2026, `claude mcp add --web` can also add a remote MCP server as a claude.ai connector.
 
 ---
 
@@ -205,6 +211,36 @@ claude plugin install github@claude-plugins-official
 ```
 
 Browse the growing plugin ecosystem on GitHub under [`claude-plugins`](https://github.com/topics/claude-plugins).
+
+---
+
+## 8.5. Code Mode, Remote Control & the Browser pane (late 2026)
+
+Three features changed how Claude Code sessions run:
+
+### Code Mode (experimental)
+
+Turn it on in an interactive terminal session (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`, v2.1.323+). Instead of one tool call per turn, Claude writes a short piece of JavaScript that chains tools in the session's REPL — search files, edit, run tests, return only what matters:
+
+```javascript
+const files = await $`rg -l "function retryPolicy" src`.text();
+const target = files.trim().split("\n")[0];
+await edit(target, "maxAttempts: 3", "maxAttempts: 5");
+({ edited: target, tests: $`npm test -- retryPolicy`.nothrow() });
+```
+
+- Intermediate output stays in the sandbox; only the final expression enters context. Vendor examples show workflows dropping from ~150K tokens to ~2K (measure on your own tasks!).
+- Great for repetitive multi-file changes, searches that need filtering, and parallel independent commands.
+- Limits: experimental and off by default; not available in the VS Code panel, Desktop app, or cloud sessions; no Claude in Chrome, computer use, or MCP events. Since v2.1.339 (Dec 7, 2026), Remote Control, `/background`, and `/fork` also work in Code Mode.
+- Permissions: in auto mode, the classifier reviews the script, not each inner tool call — review generated scripts and keep untrusted tools out of scope.
+
+### Remote Control
+
+Run `claude --remote-control` (or `/remote-control` inside a session) to connect a **local** session to claude.ai/code or the Claude mobile app. Execution, filesystem, and MCP servers stay on your machine; the phone/browser can send messages, attach files, and view progress. Cloud sessions use `claude --cloud` and `claude --teleport` to pull a cloud branch back locally.
+
+### Browser pane (desktop)
+
+In Claude Code Desktop, `Ctrl/Cmd+Shift+B` opens a tabbed browser pane. Claude can start your dev server, preview pages, click through UI flows, inspect the DOM, and auto-verify edits (on by default). External sites require per-site approval; the pane uses a clean profile separate from your personal browser.
 
 ---
 
@@ -236,7 +272,9 @@ Open Claude Code at a parent folder containing 5 repos. Ask: *"In each subdirect
 
 ## 📚 Read
 
-- 📘 [**docs.claude.com/claude-code**](https://docs.claude.com/en/docs/claude-code/overview) — official docs.
+- 📘 [**code.claude.com/docs**](https://code.claude.com/docs/en/overview) — official docs.
+- 📘 [**Claude Code Code Mode**](https://code.claude.com/docs/en/code-mode) — experimental JS tool-calling docs.
+- 📘 [**Claude Code Remote Control**](https://code.claude.com/docs/en/remote-control) — continue local sessions from other devices.
 - 📘 [**anthropics/claude-code** (GitHub)](https://github.com/anthropics/claude-code) — source + issues.
 - 📘 [**Blake Crosley — Building Custom Skills for Claude Code**](https://blakecrosley.com/blog/building-custom-skills) — great hands-on guide.
 - 📘 [**Anthropic: Creating your first skill**](https://claude.com/resources/tutorials/creating-your-first-skill) — official walkthrough.
@@ -251,7 +289,7 @@ In any repo:
 2. Create `.claude/commands/review.md` — a slash-command that does a self-review of the last commit.
 3. Create `.claude/commands/write-commit.md` — a slash-command that teaches Claude your team's commit-message format (use a command, not a skill, so `/write-commit` works).
 4. Run `/review` on a recent commit. Stage a change and run `/write-commit`.
-5. In your learning log, write: *"What did Claude Code do better than Cursor for this task? What did it do worse?"*
+5. In your learning log, write: *"What did Claude Code do better than Grok Build for this task? What did it do worse?"*
 
 ---
 

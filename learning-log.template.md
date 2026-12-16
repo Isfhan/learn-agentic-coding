@@ -10,7 +10,7 @@
 - [ ] 01 · Foundations of LLMs
 - [ ] 02 · Prompt Engineering
 - [ ] 03 · Tool Landscape
-- [ ] 04 · Cursor Mastery
+- [ ] 04 · Grok Build (formerly Cursor) Mastery
 - [ ] 05 · Claude Code Mastery
 - [ ] 06 · Open-Source Tools
 - [ ] 07 · Rules & Memory

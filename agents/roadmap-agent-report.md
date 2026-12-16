@@ -10,7 +10,7 @@ SUCCESS
 
 > A one-page big picture. Print it, screenshot it, put it on your desk.
 >
-> **Last verified: September 2026.** See [README.md](./README.md#-currency) for refresh guidance.
+> **Last verified: December 2026.** See [README.md](./README.md#-currency) for refresh guidance.
 
 ---
 
@@ -25,7 +25,7 @@ flowchart LR
 
     subgraph P2["🛠️ Phase 2 · Operator (Steps 04-08)"]
         direction TB
-        B1[Cursor] --> B2[Claude Code] --> B3[OSS CLIs] --> B4[Rules] --> B5[Skills]
+        B1[Grok Build<br/>formerly Cursor] --> B2[Claude Code] --> B3[OSS CLIs] --> B4[Rules] --> B5[Skills]
     end
 
     subgraph P3["🔌 Phase 3 · Extender (Steps 09-13.5)"]
@@ -42,8 +42,7 @@ flowchart LR
 
     style P1 fill:#FAFAFA,stroke:#0A0A0A
     style P2 fill:#F5F5F5,stroke:#EF4444
-    style P3 fill:#E5E5E5,stroke:#DC2626
-    sty
+    style P3 fill:#E5E
 ```
 
 ## Final Summary

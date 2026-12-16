@@ -120,11 +120,11 @@ See `example.md` in this folder for a real, good PR body.
 | Tool | Location |
 |------|----------|
 | **Claude Code** | `.claude/skills/<name>/SKILL.md` or `~/.claude/skills/…` |
-| **Cursor** | `.cursor/skills/<name>/SKILL.md` or via Marketplace plugin |
+| **Grok Build** (formerly Cursor) | `.cursor/skills/<name>/SKILL.md` or via Marketplace plugin |
 | **Plugins** | Bundle multiple skills into one installable |
 | **Claude.ai** | Customize → Skills (for the consumer web app) |
 
-All follow the same **Agent Skills** open standard ([agentskills.io](https://agentskills.io)): a folder with a `SKILL.md`. Cursor also loads `.claude/skills/` directly, so you can often write once and use everywhere.
+All follow the same **Agent Skills** open standard ([agentskills.io](https://agentskills.io)): a folder with a `SKILL.md`. Grok Build also loads `.claude/skills/` directly, so you can often write once and use everywhere.
 
 ---
 
@@ -189,7 +189,7 @@ Put `example-output.md` in the skill folder with a perfect example review. The m
 
 - **[anthropics/skills](https://github.com/anthropics/skills)** — Anthropic's official examples.
 - **[awesome-claude-skills](https://github.com/topics/claude-skills)** — community registry on GitHub.
-- **[Cursor plugin/skill marketplace](https://cursor.com/plugins)** — browse installable plugins.
+- **[Grok Build plugin/skill marketplace](https://cursor.com/marketplace)** — browse installable plugins (formerly Cursor Marketplace).
 
 Great skills to install *immediately*:
 - **Create tests** — generate unit tests in your framework.

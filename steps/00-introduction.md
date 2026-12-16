@@ -27,7 +27,7 @@ A regular coding assistant *suggests* code. An agent *takes actions*: opens file
 |-----------|---------|--------|---------|
 | **1. Autocomplete** (2021) | GitHub Copilot tab-complete | Drive every keystroke | Guess next ~20 tokens |
 | **2. Chat** (2023) | ChatGPT, Cursor Chat | Copy-paste code in/out | Answer questions, rewrite snippets |
-| **3. Agents** (2024-2026) | Cursor Agent, Claude Code, Aider | Give a goal, review the PR | Plan → read → edit → test → loop |
+| **3. Agents** (2024-2026) | Grok Build (formerly Cursor), Claude Code, Codex, Aider | Give a goal, review the PR | Plan → read → edit → test → loop |
 
 You are here → **Gen 3.**
 
@@ -76,6 +76,8 @@ Under the hood, **every agent is just this**:
 
 **That's it.** An agent = a loop of *"pick a tool → run it → think about the result"*. Everything else in this roadmap (MCP, Skills, Hooks, Subagents) is about making this loop *smarter, safer, or reusable*.
 
+> **Late-2026 twist — Code Mode:** instead of one tool call per turn, agents such as Claude Code (experimental), Codex, and OpenCode can let the model write a short script that calls many tools in one step and returns only the useful result. It is the same loop underneath, with fewer round trips and far less context spent. You'll meet it in [Step 13](./13-context-engineering.md).
+
 ---
 
 ## 📖 Vocabulary — the 12 words you need
@@ -84,7 +86,7 @@ For a longer plain-English reference, keep the [glossary](../resources/glossary.
 
 | Term | In plain English |
 |------|------------------|
-| **LLM** | The brain. `gpt-6-astra`, `claude-fable-5-1`, `gemini-3.8-flash`, DeepSeek, Qwen, etc. |
+| **LLM** | The brain. `gpt-6.3-astra`, `claude-opus-5-5`, `gemini-4-neon`, DeepSeek, Qwen, Kimi, etc. |
 | **Context window** | Everything the LLM can "see" right now (code + chat + tool results). Measured in tokens. |
 | **Token** | A chunk of text (≈¾ of an English word). "hello" = 1 token, "unbelievable" = 3. |
 | **Prompt** | What you type. The question or instruction. |
@@ -116,10 +118,10 @@ For a longer plain-English reference, keep the [glossary](../resources/glossary.
 
 ## ✍️ Exercise (20 min)
 
-1. Open your favorite agent tool (Cursor Agent, Claude Code, etc.).
+1. Open your favorite agent tool (Grok Build — formerly Cursor — Claude Code, Codex, etc.).
 2. Give it this prompt: *"List every file in this repo and summarize what each one does in one sentence."*
 3. **Watch carefully.** Note down:
-   - What tools did it invoke? (e.g., `Glob`, `Read`, `Shell` in Cursor; `read_file`, `run_terminal_cmd` in other tools)
+   - What tools did it invoke? (e.g., `Glob`, `Read`, `Shell` in Grok Build; `read_file`, `run_terminal_cmd` in other tools)
    - How many steps did it take?
    - Did it ever get confused or ask you a question?
 4. Write 3 sentences in your `learning-log.md`:

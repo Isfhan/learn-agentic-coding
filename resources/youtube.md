@@ -13,11 +13,11 @@
 | **[OpenAI](https://www.youtube.com/@OpenAI)** | Official announcements & dev days | Latest DevDay keynote |
 | **[3Blue1Brown](https://www.youtube.com/@3blue1brown)** | Best visual math/ML explanations | *"But what is a GPT?"* |
 | **[Fireship](https://www.youtube.com/@Fireship)** | Hot-take, 100-second dev updates | Any "AI coding" comparison |
-| **[Matt Pocock](https://www.youtube.com/@mattpocockuk)** | Clear, dev-focused AI & TS | Latest Cursor/Claude Code video |
+| **[Matt Pocock](https://www.youtube.com/@mattpocockuk)** | Clear, dev-focused AI & TS | Latest Grok Build/Claude Code video |
 | **[AI Engineer (swyx)](https://www.youtube.com/@aiDotEngineer)** | Talks from the top conference | Any keynote |
 | **[Latent Space Podcast](https://www.youtube.com/@LatentSpaceTV)** | Weekly deep-dives with builders | Any recent agent-focused episode |
 | **[Sam Witteveen](https://www.youtube.com/@samwitteveenai)** | Hands-on tutorials for every new framework | Latest agent framework |
-| **[AI Jason / 1littlecoder / AI LABS / Chase AI](https://www.youtube.com/)** | Prolific hands-on creators — search names | Any "Cursor tutorial 2026" |
+| **[AI Jason / 1littlecoder / AI LABS / Chase AI](https://www.youtube.com/)** | Prolific hands-on creators — search names | Any "Grok Build tutorial 2026" |
 
 ---
 
@@ -34,9 +34,11 @@
 - **[Karpathy — How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)** (2h)
 - **[Elvis Saravia — Prompt Engineering playlist](https://www.youtube.com/@elvissaravia)**
 
-### Cursor
-- **[Cursor — Official](https://cursor.com/learn)** — short, frequent updates
-- **Search:** [`"Cursor tutorial 2026"`](https://www.youtube.com/results?search_query=cursor+tutorial+2026&sp=EgIIBQ%253D%253D) (sort by recent)
+### Grok Build (formerly Cursor)
+- **[Grok Build — Official onboarding](https://cursor.com/learn)** — short, frequent updates (formerly Cursor Learn)
+- **[Cursor is now Grok Build — official announcement](https://grok.com/news/cursor-is-now-grok-build)** — rebrand details and `.cursor/` compatibility
+- **Search:** [`"Grok Build tutorial 2026"`](https://www.youtube.com/results?search_query=grok+build+tutorial+2026&sp=EgIIBQ%253D%253D) (sort by recent)
+- **Search:** [`"Cursor tutorial 2026"`](https://www.youtube.com/results?search_query=cursor+tutorial+2026&sp=EgIIBQ%253D%253D) (still finds most desktop workflows)
 - **Search:** [`"Cursor rules hooks skills"`](https://www.youtube.com/results?search_query=cursor+rules+hooks+skills)
 
 ### Claude Code
@@ -44,6 +46,7 @@
 - **["Claude Code Plugins Tutorial" — Leon van Zyl](https://www.youtube.com/watch?v=-KusSduAP1A)**
 - **["How to Set Up Claude Code in 2026" — Leon van Zyl](https://www.youtube.com/watch?v=kddjxKEeCuM)**
 - **Search:** [`"Claude Code 2026"`](https://www.youtube.com/results?search_query=claude+code+tutorial+2026&sp=EgIIBQ%253D%253D)
+- **Search:** [`"Claude Code Code Mode"`](https://www.youtube.com/results?search_query=claude+code+code+mode) · [`"Claude Code Remote Control"`](https://www.youtube.com/results?search_query=claude+code+remote+control)
 
 ### MCP
 - **Search:** [`"Model Context Protocol tutorial 2026"`](https://www.youtube.com/results?search_query=model+context+protocol+tutorial+2026&sp=EgIIBQ%253D%253D)
@@ -55,6 +58,7 @@
 - **[Sam Witteveen — tool / framework roundups](https://www.youtube.com/@samwitteveenai)**
 
 ### OSS coding agents
+- **OpenCode:** [`"OpenCode 2.0 tutorial"`](https://www.youtube.com/results?search_query=opencode+2.0+tutorial) · [`"OpenCode Code Mode"`](https://www.youtube.com/results?search_query=opencode+code+mode)
 - **Aider:** [`"aider AI tutorial 2026"`](https://www.youtube.com/results?search_query=aider+AI+tutorial+2026)
 - **Cline:** [`"cline VS Code tutorial"`](https://www.youtube.com/results?search_query=cline+vs+code+tutorial)
 - **Continue:** [@continuedev](https://www.youtube.com/@continuedev)

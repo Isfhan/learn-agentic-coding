@@ -10,7 +10,7 @@ to *"I design, build, test, and ship production agent systems."*
 ![Level](https://img.shields.io/badge/Level-Beginner%20→%20Advanced-EF4444)
 ![Steps](https://img.shields.io/badge/Steps-21-0A0A0A)
 ![Roles](https://img.shields.io/badge/Role%20Tracks-8-DC2626)
-![Updated](https://img.shields.io/badge/Last%20verified-September%202026-EF4444)
+![Updated](https://img.shields.io/badge/Last%20verified-December%202026-EF4444)
 ![License](https://img.shields.io/badge/License-MIT-0A0A0A)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-EF4444)
 
@@ -24,7 +24,7 @@ to *"I design, build, test, and ship production agent systems."*
 
 You already know basic programming: variables, loops, functions, and basic Git. You do **not** need to know agent tools yet.
 
-This roadmap is for learners who use, or want to use, **Cursor**, **Claude Code**, **Qwen Code**, **GitHub Copilot**, **Codex**, **Google Antigravity**, or similar tools. It explains the buzzwords as you meet them: **MCP (Model Context Protocol: a standard way for AI tools to connect to tools and data)**, **skills (reusable agent instructions)**, **rules (project guidance)**, **hooks (scripts that run around agent actions)**, **subagents (smaller agents for focused work)**, **context engineering (choosing what the AI sees)**, and **evals (tests for AI behavior)**.
+This roadmap is for learners who use, or want to use, **Grok Build (formerly Cursor)**, **Claude Code**, **Codex**, **Qwen Code**, **GitHub Copilot**, **Google Antigravity**, **OpenCode**, or similar tools. It explains the buzzwords as you meet them: **MCP (Model Context Protocol: a standard way for AI tools to connect to tools and data)**, **skills (reusable agent instructions)**, **rules (project guidance)**, **hooks (scripts that run around agent actions)**, **subagents (smaller agents for focused work)**, **context engineering (choosing what the AI sees)**, and **evals (tests for AI behavior)**.
 
 This roadmap maps the deeper layer under everyday AI coding.
 
@@ -39,7 +39,7 @@ flowchart TD
     A[00 · Introduction] --> B[01 · Foundations of LLMs]
     B --> C[02 · Prompt Engineering]
     C --> D[03 · AI Coding Tool Landscape]
-    D --> E1[04 · Cursor Mastery]
+    D --> E1[04 · Grok Build<br/>formerly Cursor]
     D --> E2[05 · Claude Code Mastery]
     D --> E3[06 · Open-Source Tools]
     E1 --> F[07 · Rules & Memory]
@@ -78,7 +78,7 @@ flowchart TD
 | 01 | [Foundations of LLMs](./steps/01-foundations.md) | Tokens, context, models | 2 h |
 | 02 | [Prompt Engineering for Coders](./steps/02-prompt-engineering.md) | Writing prompts that work | 2 h |
 | 03 | [The AI Coding Tool Landscape](./steps/03-ai-coding-tools.md) | Pick your stack | 1 h |
-| 04 | [Cursor Mastery](./steps/04-cursor-mastery.md) | IDE-native agent | 3 h |
+| 04 | [Grok Build (formerly Cursor) Mastery](./steps/04-cursor-mastery.md) | IDE-native agent | 3 h |
 | 05 | [Claude Code Mastery](./steps/05-claude-code-mastery.md) | CLI-native agent | 3 h |
 | 06 | [Open-Source CLIs](./steps/06-open-source-tools.md) | Aider, Cline, Continue, Qwen | 2 h |
 | 07 | [Rules & Memory](./steps/07-rules-and-memory.md) | Persistent agent guidance | 2 h |
@@ -151,7 +151,7 @@ Before you dive in, internalize these. Everything else is commentary.
 
 1. **Agents are just LLMs in a loop with tools.** Strip the mystique (remove the mystery). An agent = `while not done: llm.pick_a_tool(); run_tool(); feed_result_back()`.
 2. **Context is the product.** What you *put into* the context window matters more than the model or the prompt. This is why "context engineering" is *the* skill.
-3. **MCP is the USB-C of AI.** One standard. Any client (Cursor, Claude, Copilot) can plug into any server (GitHub, Postgres, your internal API).
+3. **MCP is the USB-C of AI.** One standard. Any client (Grok Build, Claude, Copilot) can plug into any server (GitHub, Postgres, your internal API).
 4. **Skills > Prompts > Rules, for scale.** Prompts are per-task. Rules are per-repo. Skills are per-capability and travel with you.
 5. **Evals beat vibes (tests beat guessing).** "It felt better" is not a shipping criterion. Write evals early. Your future self will thank you.
 6. **Spec is the source of truth.** In the Spec-Driven Development era, you write the spec first; the agent generates the code. Code is the build artifact — the spec is what you maintain.
@@ -161,8 +161,8 @@ Before you dive in, internalize these. Everything else is commentary.
 
 ## 🌟 What makes this roadmap different
 
-- ✅ **Tool-aware, not vendor-locked.** We cover Cursor, Claude Code, Qwen, Aider, Cline, Continue, Copilot, Codex, Gemini, Antigravity, and cloud agents.
-- ✅ **2026-current.** GPT-6 Astra + GPT-5.6, Claude Fable 5.1 / Opus 5, Gemini 3.8 Flash, the stateless MCP `2026-07-28` spec, Skills, Hooks, async subagents — the stuff that didn't exist 12 months ago.
+- ✅ **Tool-aware, not vendor-locked.** We cover Grok Build (formerly Cursor), Claude Code, Codex, Qwen Code, Aider, Cline, Continue, Copilot, Antigravity, OpenCode, Muse Code, Kimi Code, and cloud agents.
+- ✅ **December 2026-current.** GPT-6.3 Astra / GPT-6.2 Sol, Claude Opus 5.5 / Fable 5.2, Gemini 4 Neon, Grok Build (formerly Cursor), the stateless MCP `2026-07-28` spec + SDK v2, Code Mode, Skills, Hooks, async subagents — the stuff that didn't exist 12 months ago.
 - ✅ **Free & open-source.** No course paywall. Every link is a YouTube video, docs page, or GitHub repo.
 - ✅ **Hands-on.** Every step ends with an exercise you can finish in under an hour.
 - ✅ **Maintained.** The AI tooling space moves weekly. We keep this current — [see CONTRIBUTING](./CONTRIBUTING.md).
@@ -171,7 +171,7 @@ Before you dive in, internalize these. Everything else is commentary.
 
 ## 📅 Currency
 
-**Last verified: September 2026.** Model names, tool features, and pricing change weekly. When something looks off, check [Step 18 · Staying Current](./steps/18-staying-current.md) and [CONTRIBUTING.md](./CONTRIBUTING.md). Priority refresh targets: [Step 03](./steps/03-ai-coding-tools.md) (tool landscape), [Step 01](./steps/01-foundations.md) (model context windows), and [resources/staying-current-cadence.md](./resources/staying-current-cadence.md).
+**Last verified: December 2026.** Model names, tool features, and pricing change weekly. When something looks off, check [Step 18 · Staying Current](./steps/18-staying-current.md) and [CONTRIBUTING.md](./CONTRIBUTING.md). Priority refresh targets: [Step 03](./steps/03-ai-coding-tools.md) (tool landscape), [Step 01](./steps/01-foundations.md) (model context windows), and [resources/staying-current-cadence.md](./resources/staying-current-cadence.md).
 
 ---
 

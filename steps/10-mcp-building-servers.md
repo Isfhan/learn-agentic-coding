@@ -2,7 +2,7 @@
 
 > **⏱️ Time:** ~4 hours · **Prereq:** Step 09 · **Best for:** AI Engineer, FDE, Automation, Data Engineer (CAPSTONE)
 
-Installing MCP servers is cool. Building one is a superpower. By the end of this step you will have **your own MCP server running** that Cursor and Claude Code can both use.
+Installing MCP servers is cool. Building one is a superpower. By the end of this step you will have **your own MCP server running** that Grok Build and Claude Code can both use.
 
 ---
 
@@ -30,7 +30,7 @@ npm i -D typescript @types/node tsx
 npx tsc --init
 ```
 
-> **SDK version note:** SDK **v2 is now the stable release line** (TS `2.0.0+`, split into `@modelcontextprotocol/server` and `@modelcontextprotocol/client`; Python ships stable `mcp` 2.x, where `FastMCP` was renamed `MCPServer`). v2 supports the stateless `2026-07-28` spec — no `initialize` handshake, protocol version carried per-request in `_meta`. In TypeScript, `2026-07-28` is an explicit opt-in (`createMcpHandler` for HTTP, `serveStdio` for stdio); a hand-constructed `McpServer` still speaks the 2025-era protocol by default. Python serves both protocol eras over the same app. The tutorial below uses the v1 API for clarity; v1 moves to maintenance (critical fixes and security patches), so both APIs are valid to learn today. See the [v2 docs](https://ts.sdk.modelcontextprotocol.io/v2/) and the [TS SDK repo](https://github.com/modelcontextprotocol/typescript-sdk) for migration notes.
+> **SDK version note (December 2026):** SDK **v2 is the stable release line**. TypeScript: split packages `@modelcontextprotocol/server`, `@modelcontextprotocol/client`, and `@modelcontextprotocol/core` (v2.5.0, Dec 2026 — adds opt-in OpenTelemetry tracing, configurable logging, stronger tool-result typing). Python: stable `mcp` 2.x, where `FastMCP` was renamed `MCPServer` (`from mcp.server import MCPServer`; the old `mcp.server.fastmcp` import is removed). v2 supports the stateless `2026-07-28` spec — no `initialize` handshake, protocol version carried per-request in `_meta` — and serves older 2025-era clients from the same server object. In TypeScript, `2026-07-28` is an explicit opt-in (`createMcpHandler` for HTTP, `serveStdio` for stdio); a hand-constructed `McpServer` still speaks the 2025-era protocol by default. The tutorial below uses the v1 API for clarity; v1 is in maintenance (critical fixes and security patches), so both APIs are valid to learn today — new servers should start on v2. See the [v2 docs](https://ts.sdk.modelcontextprotocol.io/v2/), the [Python v2 notes](https://py.sdk.modelcontextprotocol.io/whats-new), and the [TS SDK repo](https://github.com/modelcontextprotocol/typescript-sdk) for migration notes.
 
 ### `src/index.ts`
 
@@ -96,7 +96,7 @@ Open the URL it prints. You'll see:
 
 ---
 
-## 3. Connect it to Cursor / Claude Code
+## 3. Connect it to Grok Build / Claude Code
 
 Bundle and install it globally (simple path while developing):
 
@@ -179,6 +179,8 @@ server.prompt(
 
 ## 6. Python version (identical architecture)
 
+> **On v2 Python:** `pip install mcp` now installs 2.x. Replace `from mcp.server.fastmcp import FastMCP` with `from mcp.server import MCPServer` and `mcp = MCPServer("dice")`; transport options move to `mcp.run(transport="streamable-http")`. The example below shows the v1 API for comparison.
+
 ```bash
 pip install mcp
 ```
@@ -206,6 +208,17 @@ python server.py
 # or from any MCP host:
 # "command": "python", "args": ["/abs/path/server.py"]
 ```
+
+---
+
+## 6.5. Extensions: MCP Apps and Tasks
+
+The `2026-07-28` spec moved optional capabilities into versioned extensions. Two matter for server builders:
+
+- **MCP Apps** — expose UI resources (forms, dashboards, pickers) that compatible clients render inline. The v2 TypeScript SDK supports them; Antigravity v2.34+ and CLI 1.5.14+ can render MCP Apps.
+- **Tasks** — long-running work becomes a task handle a client can poll or reconnect to, instead of holding one HTTP request open.
+
+Keep the core tools simple and usable without any extension; negotiate extensions only when the client advertises support.
 
 ---
 
@@ -241,7 +254,7 @@ Anthropic has published guidance on this ([see this must-read](https://www.anthr
 
 ### Minimal MCP safety checklist
 
-Before you connect a server to Cursor, Claude Code, Copilot, or any other host:
+Before you connect a server to Grok Build, Claude Code, Copilot, or any other host:
 
 - [ ] Tool list is small and each tool has a clear action verb.
 - [ ] Inputs are validated with Zod, Pydantic, or an equivalent schema.
@@ -277,8 +290,9 @@ Real-world servers people love to build (and ship to mcp.so):
 ## 📚 Read
 
 - 📘 [**modelcontextprotocol.io/docs**](https://modelcontextprotocol.io/docs) — official reference.
-- 📘 [**modelcontextprotocol/typescript-sdk**](https://github.com/modelcontextprotocol/typescript-sdk)
-- 📘 [**modelcontextprotocol/python-sdk**](https://github.com/modelcontextprotocol/python-sdk)
+- 📄 [**MCP 2026-07-28 specification**](https://blog.modelcontextprotocol.io/posts/2026-07-28/) — what changed in the current spec.
+- 📘 [**modelcontextprotocol/typescript-sdk**](https://github.com/modelcontextprotocol/typescript-sdk) — v2 split packages.
+- 📘 [**modelcontextprotocol/python-sdk**](https://github.com/modelcontextprotocol/python-sdk) — v2 `MCPServer` notes at [py.sdk.modelcontextprotocol.io/whats-new](https://py.sdk.modelcontextprotocol.io/whats-new).
 - 📘 [**modelcontextprotocol/servers**](https://github.com/modelcontextprotocol/servers) — read source of official servers.
 - 📄 [**Anthropic: Writing tools for agents**](https://www.anthropic.com/engineering/writing-tools-for-agents) — required reading.
 
@@ -298,7 +312,7 @@ Requirements:
 1. Written in TypeScript or Python.
 2. At least 3 tools.
 3. Tested with the MCP Inspector.
-4. Connected to both Cursor *and* Claude Code.
+4. Connected to both Grok Build *and* Claude Code.
 5. Pushed to GitHub with a clean README.
 6. Announce on Twitter/X with `#MCP #AgenticCoding` and a short video demo.
 

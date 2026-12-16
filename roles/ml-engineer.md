@@ -25,7 +25,7 @@ If your target is pure model training, use this page as a *supplement*, not the 
 | Senior | $200K+ at well-funded companies |
 | Entry path | Strong Python + ML fundamentals; applied/agent skills are the differentiator |
 
-Sources: WEF Future of Jobs, LinkedIn/Indeed salary data (Sep 2026).
+Sources: WEF Future of Jobs, LinkedIn/Indeed salary data (Dec 2026).
 
 ---
 
@@ -51,7 +51,7 @@ Sources: WEF Future of Jobs, LinkedIn/Indeed salary data (Sep 2026).
 
 1. Do the [main capstone](../capstone/public-agent/README.md).
 2. Add the MLOps layer: containerize the agent, add tracing, write a monitoring runbook.
-3. Optional stretch: serve a small open-weight model (Qwen3.8-Coder via Ollama/vLLM — see [Step 06](../steps/06-open-source-tools.md)) and route the agent to it for cheap tasks. Post the architecture publicly.
+3. Optional stretch: serve a small open-weight model (Qwen4-35B-A3B or Qwen3.8-27B via Ollama/vLLM — see [Step 06](../steps/06-open-source-tools.md)) and route the agent to it for cheap tasks. Post the architecture publicly.
 
 ---
 

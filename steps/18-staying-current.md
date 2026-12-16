@@ -9,8 +9,8 @@ Agentic coding moves weekly. This final step is about **never falling behind**.
 ## 🎯 What you'll learn
 
 - A lightweight **daily / weekly / monthly** learning cadence.
-- The 10 people/publications to follow.
-- The 5 repositories to watch.
+- The 11 people to follow.
+- The repositories to watch.
 - How to become a *producer* of knowledge, not just a consumer.
 
 ---
@@ -23,7 +23,7 @@ Agentic coding moves weekly. This final step is about **never falling behind**.
 
 ### 📆 Weekly (30 minutes)
 - One issue of **Simon Willison's Weeknotes** + **Elvis Saravia's newsletter** + **Latent Space podcast** (pick 1 episode).
-- Skim release notes of: **Cursor, Claude Code, GitHub Copilot, Codex, Antigravity (ex-Gemini CLI), OpenAI Agents SDK**. All publish often or change surfaces quickly.
+- Skim release notes of: **Grok Build (formerly Cursor), Claude Code, Codex, GitHub Copilot, Antigravity (ex-Gemini CLI), OpenCode, Qwen Code, OpenAI Agents SDK**. All publish often or change surfaces quickly.
 - Try **one new MCP server** or **one new skill**.
 
 ### 🗓 Monthly (2 hours)
@@ -46,7 +46,7 @@ These 11 consistently produce high-signal content on agentic coding:
 - **[@karpathy](https://x.com/karpathy)** — transformer-era luminary; "LLM OS" came from him.
 - **[@anthropicAI](https://x.com/AnthropicAI)** — official Anthropic.
 - **[@OpenAIDevs](https://x.com/OpenAIDevs)** — OpenAI dev announcements.
-- **[@cursor_ai](https://x.com/cursor_ai)** — Cursor updates.
+- **[@cursor_ai](https://x.com/cursor_ai)** — Grok Build (formerly Cursor) updates.
 - **[@swyx](https://x.com/swyx)** — Latent Space podcast host; great curator.
 - **[@HamelHusain](https://x.com/HamelHusain)** — evals & practical ML.
 - **[@hwchase17](https://x.com/hwchase17)** — LangChain founder.
@@ -77,9 +77,11 @@ Pick 1–2. Unsubscribing is fine.
 - **[modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers)** — new MCP servers appear weekly.
 - **[anthropics/claude-code](https://github.com/anthropics/claude-code)**
 - **[anthropics/skills](https://github.com/anthropics/skills)**
+- **[openai/codex](https://github.com/openai/codex)** — Codex CLI + cloud agent releases.
+- **[anomalyco/opencode](https://github.com/anomalyco/opencode)** — OpenCode 2.x releases ship several times a week.
 - **[openai/openai-agents-python](https://github.com/openai/openai-agents-python)**
 - **[langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)**
-- **[caramaschiHG/awesome-ai-agents](https://github.com/caramaschiHG/awesome-ai-agents-2026)** — meta-list of agent tools (check repo for latest year).
+- **[caramaschiHG/awesome-ai-agents-2026](https://github.com/caramaschiHG/awesome-ai-agents-2026)** — meta-list of agent tools (check repo for latest year).
 - **[PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules)**
 
 ---
@@ -126,14 +128,16 @@ This field moves so fast that specific tools you love today will be gone or chan
 
 Protect those. Replace specific tools as needed.
 
+**Late-2026 proof of churn:** Cursor became Grok Build (Nov 30, 2026); Google's Jules became read-only Nov 11 and shuts down Dec 31 (folded into Antigravity); OpenSpec 2.0 replaced `/opsx:*` commands with skills; MCP `2026-07-28` went stateless; GPT-6.3 Astra, Claude Opus 5.5 / Fable 5.2, and Gemini 4 Neon all shipped in a single quarter. This is exactly why the cadence above matters.
+
 ---
 
 ## 9. Tool freshness checklist
 
 Run this checklist once per quarter when you update your AI stack or this roadmap.
 
-- **Capability changed?** Check whether Cursor, Claude Code, Copilot, Codex, Google Antigravity, Muse Code, OpenCode, Qwen, Cline, Continue, Aider, and cloud agents added or removed major features.
-- **MCP support changed?** Verify whether each tool supports MCP tools, resources, prompts, auth, and remote servers.
+- **Capability changed?** Check whether Grok Build (formerly Cursor), Claude Code, Copilot, Codex, Google Antigravity, Muse Code, Kimi Code, OpenCode, Qwen Code, Cline, Continue, Aider, and cloud agents added or removed major features (e.g., Code Mode, background subagents, browser panes, multiplayer steering).
+- **MCP support changed?** Verify whether each tool supports MCP tools, resources, prompts, auth, remote servers, and the `2026-07-28` extensions (MCP Apps, Tasks).
 - **Security model changed?** Review approval prompts, sandboxing, token storage, and destructive-action controls.
 - **Cost changed?** Note pricing, rate limits, context window size, and model availability.
 - **Team workflow changed?** Check issue-to-PR agents, code review support, CI integration, and audit logs.
@@ -170,10 +174,10 @@ Run this checklist once per quarter when you update your AI stack or this roadma
 
 ## 🎓 You made it.
 
-You went from "I type prompts into Cursor" to:
+You went from "I type prompts into Grok Build" to:
 
 - ✅ Understanding LLM fundamentals and context engineering.
-- ✅ Expert use of Cursor and Claude Code.
+- ✅ Expert use of Grok Build (formerly Cursor) and Claude Code.
 - ✅ Writing rules, skills, hooks, and using subagents.
 - ✅ Building your own MCP server.
 - ✅ Building a full agent loop from scratch.

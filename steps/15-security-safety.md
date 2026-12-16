@@ -82,7 +82,9 @@ Hook-level: grep for `sk-`, `ghp_`, `-----BEGIN`, `AWS_SECRET`, etc. before any 
 Keep "always allow" off for destructive tools. Yes, it's 5% slower. Yes, it saves you some day.
 
 ### ✅ 5. Sandboxed shell
-Cursor's agent has a sandbox mode. Claude Code does too. Enable it.
+Grok Build's (formerly Cursor's) agent has a sandbox mode. Claude Code does too. Enable it.
+
+**Code Mode caution (late 2026):** when an agent writes a script that calls many tools at once, one bad instruction can fan out across every call in that script. Claude Code's auto mode reviews the script, not each inner call — read generated scripts, keep write-capable tools behind explicit approval, and set timeouts/call budgets.
 
 ### ✅ 6. MCP server trust audit
 Before installing any community MCP server:
@@ -138,6 +140,8 @@ Rank, from safest to riskiest:
 5. **Unknown author, closed source.** Don't.
 
 Same ranking applies to skills/plugins you install.
+
+**December 2026 reality check:** the agent supply chain is now a target. December 2026 reports found 100+ vulnerabilities across widely used MCP servers (many in AI-generated code), a `gemini-mcp-tool` flaw (`CVE-2026-142216`) where the `model` parameter passed raw Gemini CLI flags such as `--yolo` to run host commands, an npm install flaw that could overwrite dotfiles, and scanner gaps in agent-skill marketplaces. Treat every community MCP server, skill, and plugin as untrusted code, even when it has stars.
 
 ---
 

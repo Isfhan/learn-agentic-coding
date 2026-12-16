@@ -23,10 +23,12 @@
 | Repo | Notes |
 |------|-------|
 | **[anthropics/claude-code](https://github.com/anthropics/claude-code)** | Official Claude Code — source, issues, plugins. |
+| **[openai/codex](https://github.com/openai/codex)** | OpenAI's open-source Rust Codex CLI (GPT-6.3 Astra / GPT-6.2 Sol, Code Mode). |
+| **[anomalyco/opencode](https://github.com/anomalyco/opencode)** | OpenCode 2.x — model-agnostic agent with Code Mode, background subagents, shared TUI/web/desktop service. |
 | **[Aider-AI/aider](https://github.com/Aider-AI/aider)** | Terminal agent with git + repo map. |
 | **[cline/cline](https://github.com/cline/cline)** | Autonomous VS Code extension. |
 | **[continuedev/continue](https://github.com/continuedev/continue)** | Configurable IDE assistant. |
-| **[QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)** | Alibaba's open CLI agent. |
+| **[QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)** | Alibaba's open CLI agent (v0.28+, Qwen4-Max support). |
 | **[Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)** | Active fork of Roo/Cline with role-based modes. |
 | **[huggingface/smolagents](https://github.com/huggingface/smolagents)** | Tiny, readable agent framework — great for learning. |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | Open-source autonomous coding agent (formerly OpenDevin). |
@@ -38,8 +40,8 @@
 | Repo | Notes |
 |------|-------|
 | **[modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol)** | Canonical MCP spec. |
-| **[modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk)** | TS SDK to build servers. |
-| **[modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk)** | Python SDK (MCPServer). |
+| **[modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk)** | TS SDK v2 (split `@modelcontextprotocol/server` + `client` packages; v2.5.0, Dec 2026). |
+| **[modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk)** | Python SDK v2 (`MCPServer`; replaces `FastMCP`). |
 | **[modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers)** | Official reference servers. READ THIS SOURCE. |
 | **[modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector)** | Web UI for testing MCP servers. |
 | **[punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)** | Community registry. |
@@ -52,8 +54,10 @@
 | Repo | Notes |
 |------|-------|
 | **[anthropics/skills](https://github.com/anthropics/skills)** | Official Claude skill examples. |
-| **[PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules)** | Thousands of `.cursor/rules` examples. |
+| **[PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules)** | Thousands of `.cursor/rules` examples (still valid in Grok Build desktop). |
 | **[agents.md](https://agents.md/)** | AGENTS.md spec — stewarded by the Agentic AI Foundation (Linux Foundation). |
+| **[github/spec-kit](https://github.com/github/spec-kit)** | GitHub Spec Kit (v1.5.x, Dec 2026) — phase-gated spec-driven development for 40+ agents. |
+| **[Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)** | OpenSpec 2.x (Dec 2026) — brownfield-first SDD; skills live in `.agents/skills/`. |
 
 ---
 

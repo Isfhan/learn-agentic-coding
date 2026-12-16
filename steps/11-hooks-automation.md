@@ -26,7 +26,7 @@ sessionStart ──► preToolUse ──► [tool runs] ──► postToolUse �
                "validate!"                       "format! lint!"
 ```
 
-Every agentic tool (Cursor, Claude Code, Google Antigravity) fires a similar set of events. Names and schemas differ slightly — always check your tool's docs.
+Every agentic tool (Grok Build — formerly Cursor — Claude Code, Google Antigravity) fires a similar set of events. Names and schemas differ slightly — always check your tool's docs.
 
 ### Common hook events
 
@@ -41,7 +41,7 @@ Every agentic tool (Cursor, Claude Code, Google Antigravity) fires a similar set
 | `beforeMCPExecution` | Before MCP call | Scan args for secrets |
 | `subagentStart` / `subagentStop` | Sub-agent boundaries | Attribute cost, swap rules |
 
-Cursor hook configs require `"version": 1` at the top level. Claude Code and Antigravity define their hooks inside their settings/hooks JSON without a version field.
+Grok Build desktop hook configs (formerly Cursor) require `"version": 1` at the top level. Claude Code and Antigravity define their hooks inside their settings/hooks JSON without a version field. The Grok Build TUI uses `.grok/hooks/*.json` with PascalCase events and still reads `.cursor/hooks.json`.
 
 > **Production note:** hooks are how the **event-driven loop** works — an agent that starts on webhooks and schedules instead of a human typing a prompt. See [Step 19](./19-agent-engineering.md).
 
@@ -51,7 +51,7 @@ Cursor hook configs require `"version": 1` at the top level. Claude Code and Ant
 
 ### a) Command hooks — deterministic
 
-A shell command. Cursor passes hook context as **JSON on stdin**; the script reads it, then exits 0 (allow) or 2 (block). Other non-zero exit codes fail open by default unless the hook sets `failClosed: true`. Useful env vars include `$CURSOR_PROJECT_DIR` (Cursor) and `$CLAUDE_PROJECT_DIR` (Claude Code); the edited file path arrives in the JSON payload.
+A shell command. Grok Build desktop passes hook context as **JSON on stdin**; the script reads it, then exits 0 (allow) or 2 (block). Other non-zero exit codes fail open by default unless the hook sets `failClosed: true`. Useful env vars include `$CURSOR_PROJECT_DIR` (still the variable name in Grok Build) and `$CLAUDE_PROJECT_DIR` (Claude Code); the edited file path arrives in the JSON payload.
 
 ```json
 {
@@ -154,7 +154,7 @@ Catches accidental secret leakage to third-party MCP servers.
 
 | Tool | Project | User |
 |------|---------|------|
-| Cursor | `.cursor/hooks.json` | `~/.cursor/hooks.json` |
+| Grok Build (formerly Cursor) | `.cursor/hooks.json` | `~/.cursor/hooks.json` |
 | Claude Code | `.claude/settings.json` | `~/.claude/settings.json` |
 | Antigravity | `.agents/hooks.json` | `~/.gemini/config/hooks.json` |
 
@@ -188,15 +188,15 @@ When a hook misbehaves, you need visibility. Tips:
 
 ## 🎥 Watch
 
-- **[Cursor Docs: Hooks (official)](https://cursor.com/docs/hooks)** — canonical reference.
+- **[Grok Build Docs: Hooks (official)](https://cursor.com/docs/hooks)** — canonical reference (formerly Cursor docs; redirects into Grok Build docs).
 - **[Claude Code hooks walkthrough](https://www.youtube.com/results?search_query=claude+code+hooks+tutorial)** — search recent.
 - **["Cursor rules, commands, skills, hooks: complete guide"](https://theodoroskokosioulis.com/blog/cursor-rules-commands-skills-hooks-guide/)**
 
 ## 📚 Read
 
-- 📘 [**Cursor Docs — Hooks**](https://cursor.com/docs/hooks)
-- 📘 [**Cursor Docs — Third-party hooks**](https://cursor.com/docs/agent/third-party-hooks)
-- 📘 [**Claude Code docs — Hooks**](https://docs.claude.com/en/docs/claude-code/hooks)
+- 📘 [**Grok Build Docs — Hooks**](https://cursor.com/docs/hooks) (formerly Cursor)
+- 📘 [**Grok Build Docs — Third-party hooks**](https://cursor.com/docs/agent/third-party-hooks)
+- 📘 [**Claude Code docs — Hooks**](https://code.claude.com/docs/en/hooks)
 
 ---
 

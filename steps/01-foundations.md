@@ -44,7 +44,7 @@ The **context window** is the LLM's short-term memory. Everything the model sees
 
 ```
 ┌────────────────────────────────────┐
-│  SYSTEM PROMPT    ~2-10k tokens    │  ← set by the tool (Cursor, Claude)
+│  SYSTEM PROMPT    ~2-10k tokens    │  ← set by the tool (Grok Build, Claude)
 ├────────────────────────────────────┤
 │  RULES / AGENTS.md   ~1-5k tokens  │  ← your project's persistent rules
 ├────────────────────────────────────┤
@@ -60,16 +60,18 @@ The **context window** is the LLM's short-term memory. Everything the model sees
            LLM RESPONDS
 ```
 
-Examples of common limits in September 2026. Check current vendor docs before treating these as exact:
+Examples of common limits in December 2026. Check current vendor docs before treating these as exact:
 
 | Model family | Example models | Context window |
 |--------------|----------------|----------------|
-| OpenAI GPT-6 / GPT-5.6 | `gpt-6-astra`, `gpt-5.6` (Sol · Terra · Luna) | ~1.05M (GPT-6 Astra · GPT-5.6 tiers) |
-| Anthropic Claude | `claude-fable-5-1`, `claude-mythos-5-1`, `claude-opus-5`, `claude-sonnet-5`, `claude-haiku-4-5` | 1M (Fable 5.1 · Mythos 5.1 · Opus 5 · Sonnet 5); 200K (Haiku 4.5) |
-| Google Gemini | `gemini-3.8-flash`, `gemini-3.1-pro` | 1M (all current 3.x tiers) |
-| xAI Grok | `grok-4.6` | 500K |
-| Meta Muse Spark | `muse-spark-1.3` | 1M |
-| Open weights (DeepSeek, Qwen, GLM, Kimi) | DeepSeek V4.1 Flash, Qwen3.8, GLM-5.3, Kimi K3 | ~1M (recent releases) |
+| OpenAI GPT-6.3 / GPT-6.2 | `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-luna` | ~1.05M API (Codex may cap defaults at 272K–500K) |
+| Anthropic Claude | `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | 1M (all current tiers; 128K max output) |
+| Google Gemini | `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen` | ~1M (1,048,576; 65K max output) |
+| xAI Grok | `grok-4.7` | 500K (200K+ prompts bill at a higher tier) |
+| Meta Muse | `muse-wonder-1.0`, `muse-ember-1.0`, `muse-spark-1.3` | 1M (Wonder · Ember · Spark Open) |
+| Open weights (DeepSeek, Qwen, GLM, Kimi, MiniMax) | DeepSeek V4.1 Flash, Qwen4-35B-A3B, GLM-5.3, Kimi K3.1 Pro, MiniMax M4 | ~1M (recent releases) |
+
+> **2026 pricing shape:** budget tiers now cost roughly $0.10/$0.50 per million input/output tokens (GPT-6 Luna, Claude Haiku 5.5, Muse Ember), while frontier tiers sit around $8/$40 (GPT-6.3 Astra, Claude Fable 5.2). Routing easy tasks to cheap models is the default cost lever.
 
 ### ⚠️ The cliff
 
@@ -87,7 +89,7 @@ When an LLM generates a response, it picks the next token from a probability dis
 - **Temperature = 0.7** → more creative, more varied.
 - **Temperature = 1.0+** → gets weird.
 
-Most coding agents set temperature low (0–0.3) by default — though some of the newest reasoning-first models (for example, GPT-6 Astra) don't expose temperature or top-p at all. You usually don't need to touch it.
+Most coding agents set temperature low (0–0.3) by default — though some of the newest reasoning-first models (for example, GPT-6.3 Astra and Claude Opus 5.5) don't expose temperature or top-p at all. You usually don't need to touch it.
 
 **Top-p** (nucleus sampling: limiting choices to the most likely next tokens) is a different lever. It samples only from the top X% of **probability mass** (the group of likely next-token choices). Use `top_p = 0.95` and temperature together only when you know why; tweaking both is too much for most coding tasks.
 
@@ -116,8 +118,8 @@ In an agent loop, hallucinations compound:
 | Type | What it is | Example | When coders use it |
 |------|-----------|---------|---------------------|
 | **Base model** | Raw next-token predictor, not yet tuned with RLHF (reinforcement learning from human feedback) | DeepSeek V4.1 base | Almost never directly |
-| **Instruct model** | Fine-tuned to follow instructions | `gpt-5.6-luna`, `claude-sonnet-5`, `gemini-3.8-flash` | Default for most agent work |
-| **Reasoning model** | Generates a hidden "thinking" pass before answering | `gpt-6-astra`, `claude-fable-5-1`, `claude-opus-5` | Hard debugging, architecture, multi-step planning |
+| **Instruct model** | Fine-tuned to follow instructions | `gpt-6.2-sol`, `claude-sonnet-5-5`, `gemini-4-hydrogen` | Default for most agent work |
+| **Reasoning model** | Generates a hidden "thinking" pass before answering | `gpt-6.3-astra`, `claude-fable-5-2`, `claude-opus-5-5` | Hard debugging, architecture, multi-step planning |
 
 **Rule of thumb for coding:**
 
@@ -142,7 +144,7 @@ In an agent loop, hallucinations compound:
 
 ## ✍️ Exercise (30 min)
 
-Open [chat.openai.com](https://chat.openai.com) or [claude.ai](https://claude.ai) in a regular browser (*not* inside Cursor). This exercise needs internet access.
+Open [chat.openai.com](https://chat.openai.com) or [claude.ai](https://claude.ai) in a regular browser (*not* inside an agent tool). This exercise needs internet access.
 
 1. **Hallucination hunt:** Ask: *"What's the exact signature of `os.path.splitroot` in Python 3.9?"* (Hint: it was added in 3.12.) Observe whether the model admits ignorance or makes something up.
 2. **Context limit:** Paste a **really long** file (>5000 lines). Ask for the first and last function. See what it remembers.

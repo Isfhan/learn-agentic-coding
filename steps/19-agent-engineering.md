@@ -110,6 +110,7 @@ The **harness** is the whole shell around the model — everything the model see
 - **Tools** (Step 10): the MCP servers and functions the agent may call.
 - **Memory** (Step 07): rules files, skills, session history.
 - **Permissions** (Step 15): what the agent may *not* do (denylists, approvals, sandboxes).
+- **Execution model** (late 2026): direct tool calls vs. **Code Mode** scripts that chain tools in a sandbox and return only distilled results (Step 13).
 
 A great model in a bad harness underperforms a decent model in a great harness. When your agent misbehaves, the fix is usually in the harness, not the model — change the context, trim a tool, tighten a permission.
 
@@ -121,7 +122,7 @@ A great model in a bad harness underperforms a decent model in a great harness. 
 
 ### What it is
 
-An **FDE (forward deployed engineer)** is a software engineer who works *at the customer's company* for weeks or months, building and deploying the vendor's product inside the customer's systems. The term was popularized by **Palantir**, and in 2025–2026 it became one of the hottest jobs in AI: OpenAI, Anthropic, AWS, and Google all hire FDEs to embed with customers using their AI products.
+An **FDE (forward deployed engineer)** is a software engineer who works *at the customer's company* for weeks or months, building and deploying the vendor's product inside the customer's systems. The term was popularized by **Palantir**, and in 2025–2026 it became one of the hottest jobs in AI: OpenAI, Anthropic, AWS, and Google all hire FDEs to embed with customers using their AI products. By December 2026, AgenticCareers.co tracked 2,759 open agentic roles across 830 companies, with disclosed FDE pay at a median of about $242.5K.
 
 ### Why it's hot in the agent era
 

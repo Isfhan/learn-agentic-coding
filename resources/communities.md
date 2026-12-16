@@ -10,7 +10,7 @@
 |--------|------|-----------|
 | **[Latent Space Discord](https://discord.gg/dZ3jCBrh)** | AI engineers talking shop daily | ⭐⭐⭐⭐⭐ |
 | **[LangChain Discord](https://discord.gg/langchain)** | Framework-centric, busy | ⭐⭐⭐⭐ |
-| **[Cursor Community Discord](https://discord.gg/cursor)** | Cursor tips, bug reports, power users | ⭐⭐⭐⭐ |
+| **[Grok Build (formerly Cursor) Community Discord](https://discord.gg/cursor)** | Grok Build tips, bug reports, power users | ⭐⭐⭐⭐ |
 | **[Hugging Face Discord](https://huggingface.co/join/discord)** | OSS models & tooling | ⭐⭐⭐⭐ |
 | **[Ollama Discord](https://discord.gg/ollama)** | Local LLM troubleshooting | ⭐⭐⭐⭐ |
 | **[AI Engineer Foundation](https://discord.gg/aiengineerfoundation)** | Conference-attached community | ⭐⭐⭐ |
@@ -26,7 +26,7 @@
 - **[r/MachineLearning](https://reddit.com/r/MachineLearning)** — research-focused.
 - **[r/OpenAI](https://reddit.com/r/OpenAI)** — product news + memes.
 - **[r/ClaudeAI](https://reddit.com/r/ClaudeAI)** — Claude ecosystem.
-- **[r/cursor](https://reddit.com/r/cursor)** — Cursor-specific.
+- **[r/cursor](https://reddit.com/r/cursor)** — Grok Build (formerly Cursor) community; still at r/cursor.
 - **[r/aiagents](https://reddit.com/r/aiagents)** — smaller but on-topic.
 - **[r/PromptEngineering](https://reddit.com/r/PromptEngineering)**
 
@@ -46,8 +46,8 @@ Build a **private list** called "Agentic Coding" with these accounts (add 5–10
 - [@lateinteraction](https://x.com/lateinteraction) (DSPy)
 
 **Tool creators / evangelists:**
-- [@cursor_ai](https://x.com/cursor_ai)
-- [@amanrsanger](https://x.com/amanrsanger) (Cursor)
+- [@cursor_ai](https://x.com/cursor_ai) — Grok Build (formerly Cursor) updates
+- [@amanrsanger](https://x.com/amanrsanger) (Cursor cofounder)
 - [@swyx](https://x.com/swyx) (Latent Space)
 - [@mattpocockuk](https://x.com/mattpocockuk)
 - [@levelsio](https://x.com/levelsio) (indie-hacker view)

@@ -10,8 +10,8 @@ prompts:
     FORMAT: bullet list
 
 providers:
-  - anthropic:claude-sonnet-5
-  - openai:gpt-5.6
+  - anthropic:claude-sonnet-5-5
+  - openai:gpt-6.3-astra
 
 tests:
   - vars:
@@ -127,3 +127,27 @@ tests:
         value: "forward deployed"
       - type: llm-rubric
         value: "Describes an engineer embedded at the customer's site shipping AI solutions, and names relevant skills like MCP, evals, and context engineering."
+
+  - vars:
+      task: "Explain the MCP 2026-07-28 stateless change."
+    assert:
+      - type: contains
+        value: "stateless"
+      - type: llm-rubric
+        value: "Mentions no initialize handshake/session ID, per-request protocol metadata, and/or the extensions framework (MCP Apps, Tasks)."
+
+  - vars:
+      task: "What is Code Mode in coding agents?"
+    assert:
+      - type: contains
+        value: "Code Mode"
+      - type: llm-rubric
+        value: "Explains that the model writes a script/program calling multiple tools in a sandbox, and only distilled final output enters the context window."
+
+  - vars:
+      task: "Grok Build is the new name of which coding tool, and what happens to .cursor config?"
+    assert:
+      - type: contains
+        value: "Cursor"
+      - type: llm-rubric
+        value: "Explains Grok Build is the November 2026 rebrand of Cursor and the desktop app still reads .cursor/ rules, skills, hooks, and MCP config."

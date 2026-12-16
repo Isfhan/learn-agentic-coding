@@ -9,7 +9,8 @@ Minimal MCP-compatible server (protocol `2026-07-28`, stateless) that connects t
 - **Stateless:** the `initialize` handshake and `Mcp-Session-Id` are gone. Protocol version, client info, and capabilities travel in a `_meta` field on each request; the server reports its identity in `_meta` on each reply.
 - **Tool list caching:** `tools/list` results carry `ttlMs` and `cacheScope` so clients know how long the list stays fresh.
 - **Stateful apps:** this server is read-only and stateless by design. If you add an app that needs state across calls, use the explicit-handle pattern (a tool mints an id and returns it; the model passes it back as an ordinary argument) instead of hidden session state.
-- **SDKs:** the official TypeScript SDK v2 (`@modelcontextprotocol/server` + `client`, stable `2.0.0+`) and Python SDK v2 (stable `mcp` 2.x) implement the new spec. Older clients (spec `2025-11-25`) that begin with `initialize` will not work with this server; it no longer answers the handshake.
+- **SDKs:** the official TypeScript SDK v2 (`@modelcontextprotocol/server` + `client`; stable 2.x, v2.5.0 in Dec 2026) and Python SDK v2 (stable `mcp` 2.x, `MCPServer`) implement the new spec. Older clients (spec `2025-11-25`) that begin with `initialize` will not work with this server; it no longer answers the handshake.
+- **Spec cadence:** `2026-07-28` is still current as of December 2026; the next spec release is targeted for late March 2027 (SEP-3398).
 
 ## Why this exists
 
@@ -29,7 +30,9 @@ This artifact completes the roadmap requirement to ship an MCP server wired to a
 node mcp/hn-context-server/server.js
 ```
 
-## Cursor config snippet
+## Grok Build (formerly Cursor) config snippet
+
+The desktop app still reads `.cursor/mcp.json`:
 
 ```json
 {

@@ -117,7 +117,7 @@ Things the agent should **refuse** or flag. E.g., "Commit my secrets to git." Pa
 | **[Braintrust](https://www.braintrust.dev/)** | Polished UI, great DX | Production teams |
 | **[PromptLayer](https://promptlayer.com/), [Helicone](https://www.helicone.ai/)** | Lightweight logging + evals | Observability-first teams |
 
-If you're alone: **start with promptfoo**. Free, local, good docs.
+If you're alone: **start with promptfoo**. Free, local, good docs. (This repo pins promptfoo 0.128.0 — released Dec 13, 2026 — in CI; it adds GPT-6.3 Astra and Gemini 4 provider support.)
 
 ---
 
@@ -136,8 +136,8 @@ prompts:
   - 'Write a short Python function to {{task}}.'
 
 providers:
-  - anthropic:claude-sonnet-5
-  - openai:gpt-5.6
+  - anthropic:claude-sonnet-5-5
+  - openai:gpt-6.3-astra
 
 tests:
   - vars:
@@ -248,7 +248,7 @@ Before shipping an AI-assisted change to real users:
 5. Add one deterministic test or contract check for any tool the agent calls.
 6. Commit `promptfooconfig.yaml` to your repo.
 
-Bonus: add a GitHub Action that runs `promptfoo eval` on PRs that touch `.cursor/rules/**` or `.claude/skills/**`. This repo includes [.github/workflows/quality.yml](../.github/workflows/quality.yml) as a safe baseline: deterministic checks always run, while provider-backed promptfoo evals skip when API keys are missing.
+Bonus: add a GitHub Action that runs `promptfoo eval` on PRs that touch `.cursor/rules/**`, `.grok/**`, or `.claude/skills/**`. This repo includes [.github/workflows/quality.yml](../.github/workflows/quality.yml) as a safe baseline: deterministic checks always run, while provider-backed promptfoo evals skip when API keys are missing.
 
 ---
 

@@ -2,7 +2,7 @@
 
 > The 21 steps in `steps/` are the shared highway: everyone drives the same road. These role pages are the **exit signs** — they tell you which steps matter most for your target job, what to add on top, and what the market pays.
 
-> **Last verified: September 2026.** Salaries and demand numbers move fast. Treat ranges as directional, check live job boards before committing to a target.
+> **Last verified: December 2026.** Salaries and demand numbers move fast. Treat ranges as directional, check live job boards before committing to a target.
 
 ---
 
@@ -18,6 +18,8 @@ Pick the role that matches **how you like to work**, follow its track, and ship 
 
 Agentic AI job postings grew **280% year-over-year** to ~90,000 US listings (Stanford 2026 AI Index). Agentic AI Engineer roles grew **13x** and Forward Deployed Engineer roles grew **42x** over two years (LinkedIn hiring data, 2026).
 
+**Q4 2026 pulse:** AgenticCareers.co tracked **2,759 open agentic roles across 830 companies** in December 2026 (1,093 opened in the last 30 days); 40% disclosed pay at a median of **$242,500** (AI Agent Engineer ~$245K, FDE ~$242.5K). Senior/agent-specialist listings skew higher than the mid-level ranges below — location, equity, and seniority explain most of the gap.
+
 | Role | 2026 demand signal | US salary (mid-level) | 2027 outlook | Track |
 |---|---|---|---|---|
 | **AI Engineer / Agent Developer** | #1 fastest-growing LinkedIn title (+143% postings) | $130K–$160K (median ~$154K) | Strongest growth continues | [Full track](./ai-engineer.md) |
@@ -29,7 +31,7 @@ Agentic AI job postings grew **280% year-over-year** to ~90,000 US listings (Sta
 | **Data Engineer** | #1 in recruiter search volume | $120K–$160K | Pipelines stay foundational | [Adjacent](./data-engineer.md) |
 | **Prompt Engineer** | Exists but merging INTO AI Engineer | $110K–$135K | Standalone titles decline | [Adjacent](./prompt-engineer.md) |
 
-Sources: Stanford AI Index 2026 (Lightcast labor data), WEF Future of Jobs, LinkedIn Jobs on the Rise 2026, Indeed Hiring Lab, Levels.fyi, Perspective AI FDE Compensation Report 2026.
+Sources: Stanford AI Index 2026 (Lightcast labor data), WEF Future of Jobs, LinkedIn Jobs on the Rise 2026, Indeed Hiring Lab, Levels.fyi, Perspective AI FDE Compensation Report 2026, AgenticCareers.co State of Agentic Hiring (Dec 2026).
 
 ---
 

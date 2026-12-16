@@ -161,7 +161,7 @@ def run(user_msg: str):
     messages = [{"role": "user", "content": user_msg}]
     while True:
         resp = client.messages.create(
-            model="claude-sonnet-5",
+            model="claude-sonnet-5-5",
             max_tokens=4096,
             system=SYSTEM,
             tools=TOOL_SCHEMAS,
@@ -210,7 +210,7 @@ python agent.py "Add a function double(x: int) -> int to a new file math_helpers
 2. **`/clear`, `/compact`** — a `/clear` resets; `/compact` asks the model to summarize `messages` into a short system note.
 3. **A rules file** — read `AGENTS.md` and prepend to `SYSTEM`.
 4. **Safer shell** — block `rm -rf`, `curl | sh` before asking for approval.
-5. **MCP support** — there's an `mcp` Python SDK; connect to any MCP server and expose its tools to your agent. Congrats, now your agent talks to GitHub/Postgres/etc. for free.
+5. **MCP support** — there's an `mcp` Python SDK (v2 `Client`; `Client(mcp)` connects in-memory for tests); connect to any MCP server and expose its tools to your agent. Congrats, now your agent talks to GitHub/Postgres/etc. for free.
 6. **Multi-model routing** — cheap model for simple turns, reasoning model for hard ones.
 7. **A verification loop** — a grader (run tests, or an LLM-as-judge) scores the agent's output and retries once with feedback. That's loop engineering in action ([Step 19](./19-agent-engineering.md)).
 
@@ -230,7 +230,7 @@ async function run(userMsg: string) {
   const messages: any[] = [{ role: "user", content: userMsg }];
   while (true) {
     const resp = await client.messages.create({
-      model: "claude-sonnet-5",
+      model: "claude-sonnet-5-5",
       max_tokens: 4096,
       system: "You are Mini-Agent…",
       tools,

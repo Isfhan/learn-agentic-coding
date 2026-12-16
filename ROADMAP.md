@@ -2,7 +2,7 @@
 
 > A one-page big picture. Print it, screenshot it, put it on your desk.
 >
-> **Last verified: September 2026.** See [README.md](./README.md#-currency) for refresh guidance.
+> **Last verified: December 2026.** See [README.md](./README.md#-currency) for refresh guidance.
 
 ---
 
@@ -17,7 +17,7 @@ flowchart LR
 
     subgraph P2["🛠️ Phase 2 · Operator (Steps 04-08)"]
         direction TB
-        B1[Cursor] --> B2[Claude Code] --> B3[OSS CLIs] --> B4[Rules] --> B5[Skills]
+        B1[Grok Build<br/>formerly Cursor] --> B2[Claude Code] --> B3[OSS CLIs] --> B4[Rules] --> B5[Skills]
     end
 
     subgraph P3["🔌 Phase 3 · Extender (Steps 09-13.5)"]
@@ -45,7 +45,7 @@ flowchart LR
 | Phase | After this phase you can… |
 |-------|----------------------------|
 | **🌱 Foundations** | Explain what an agent is, pick a tool, write prompts that don't waste tokens. |
-| **🛠️ Operator** | Use Cursor & Claude Code at near-expert level. Configure rules and skills that make you 2-5x faster. |
+| **🛠️ Operator** | Use Grok Build (formerly Cursor) & Claude Code at near-expert level. Configure rules and skills that make you 2-5x faster. |
 | **🔌 Extender** | Plug agents into any data source via MCP. Automate pre/post-agent steps with hooks. Run multi-agent workflows. Drive features from specs (GitHub Spec Kit). |
 | **🧠 Architect** | Write evals, harden for production, build agents from scratch with the SDK, design multi-agent systems, and engineer the loops, graphs, and harness that make agents production-ready. |
 
@@ -53,7 +53,7 @@ flowchart LR
 
 ## 🎯 Role tracks: learn, then earn
 
-The 21 steps are the shared highway for everyone. **Role tracks** tell you which steps matter most for your target job, what to add on top, and what the market pays (verified September 2026).
+The 21 steps are the shared highway for everyone. **Role tracks** tell you which steps matter most for your target job, what to add on top, and what the market pays (verified December 2026).
 
 → **[Pick your role track →](./roles/README.md)** (AI Engineer · FDE · Automation Engineer · AgentOps · ML Engineer · AI PM · Data Engineer · Prompt Engineer)
 
@@ -67,7 +67,7 @@ The 21 steps are the shared highway for everyone. **Role tracks** tell you which
 | 01 · LLM Foundations | ● | ● | ● | ○ | ● | ● | ● | ● |
 | 02 · Prompt Engineering | ● | ● | ● | ○ | ● | ● | ● | ● |
 | 03 · Tool Landscape | ● | ● | ● | ○ | ● | ● | ● | ● |
-| 04 · Cursor Mastery | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| 04 · Grok Build (Cursor) Mastery | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | 05 · Claude Code Mastery | ◐ | ● | ○ | ○ | ○ | ○ | ○ | ○ |
 | 06 · Open-Source Tools | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | 07 · Rules & Memory | ● | ○ | ◐ | ● | ○ | ◐ | ○ | ◐ |
@@ -96,7 +96,7 @@ Fast path means **skim earlier steps for vocabulary**, not ignore them completel
 ```mermaid
 flowchart TD
     Q0{What role<br/>are you training for?}
-    Q0 -->|Not sure yet| Q1{Have you ever<br/>used Cursor or<br/>Claude Code?}
+    Q0 -->|Not sure yet| Q1{Have you ever<br/>used Grok Build or<br/>Claude Code?}
     Q0 -->|AI Engineer| Q1
     Q0 -->|FDE / Automation /<br/>AgentOps / other| Q1
     Q1 -->|No| S0[Start at Step 00]
@@ -129,7 +129,7 @@ flowchart TD
 |-----|-------|---------|
 | Mon | 00, 01 | Know the vocabulary |
 | Tue | 02 | Write better prompts immediately |
-| Wed | 03, 04 | Cursor configured for your workflow |
+| Wed | 03, 04 | Grok Build (formerly Cursor) configured for your workflow |
 | Thu | 05 | Claude Code running in terminal |
 | Fri | 06 | Try one OSS CLI (Aider or Cline) |
 | Weekend | **Mini project:** refactor an old side-project using an agent end-to-end |
@@ -165,7 +165,7 @@ Copy this into a `learning-log.md` in your own repo:
 - [ ] 01 · Foundations
 - [ ] 02 · Prompt Engineering
 - [ ] 03 · Tool Landscape
-- [ ] 04 · Cursor Mastery
+- [ ] 04 · Grok Build (formerly Cursor) Mastery
 - [ ] 05 · Claude Code Mastery
 - [ ] 06 · Open-Source Tools
 - [ ] 07 · Rules & Memory

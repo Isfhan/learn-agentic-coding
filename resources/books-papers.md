@@ -53,10 +53,19 @@ These ~10 pieces are referenced again and again across this roadmap.
 
 ## 🔌 MCP (official + community)
 
-- 📘 **[modelcontextprotocol.io spec](https://modelcontextprotocol.io/)** — the spec itself.
+- 📘 **[modelcontextprotocol.io spec](https://modelcontextprotocol.io/)** — the spec itself (`2026-07-28` is current).
+- 📄 **[Model Context Protocol — The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/)** — stateless core, extensions, authorization hardening.
 - 📄 **[SynapseWire — MCP Practical Guide 2026](https://synapsewire.com/en/posts/mcp-agentic-ai-practical-guide-2026/)**
 - 📄 **[Model Context Protocol — Build an MCP server](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server)**
 - 📄 **[GitHub Docs — Enhancing Copilot with MCP](https://docs.github.com/copilot/tutorials/enhancing-copilot-agent-mode-with-mcp)**
+
+---
+
+## ⚡ Code Mode (late 2026)
+
+- 📄 **[Arize — Code Mode: why your agent should write code instead of calling tools](https://arize.com/blog/code-mode)** — the clearest explanation of the pattern.
+- 📘 **[Claude Code — Run tool calls from code with Code Mode](https://code.claude.com/docs/en/code-mode)** — official docs for the experimental feature.
+- 📄 **[Bilgin Ibryam — The Code Mode Pattern Explained](https://generativeprogrammer.com/p/the-code-mode-pattern-explained)** — where the script runs: client, server, or gateway.
 
 ---
 
