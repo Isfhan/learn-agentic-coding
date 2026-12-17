@@ -45,6 +45,21 @@ Sources: published 2026 salary surveys (Dec 2026).
 - **Prompt injection defense:** learn to spot and neutralize injection vectors early ([Step 15](../steps/15-security-safety.md) is your friend).
 - **Measured iteration:** every prompt change ships with a before/after eval ([Step 14](../steps/14-evals-testing.md)) — this is what separates professionals from hobbyists.
 
+## 💵 What people pay for
+
+- **Prompt/eval optimization sprint:** baseline evals, rewrite prompts/system instructions, and ship with before/after pass rates.
+- **Agent QA / red-team testing:** adversarial prompts, injection tests, refusal checks, and regression suites.
+- **Prompt library & guidelines:** versioned templates and an eval-backed review process for teams.
+- **Proof that closes deals:** before/after eval table, versioned prompts, and a one-page report ([Step 14](../steps/14-evals-testing.md)).
+
+## 🎤 Interview questions to expect
+
+- How do you prove a prompt change improved quality instead of just feeling better?
+- How do you handle regressions when a model or tool changes?
+- Walk through the structure of a system prompt for a coding agent.
+- How do you defend against prompt injection and leaked instructions?
+- When is a prompt not enough — and you need RAG, tools, or evals?
+
 ---
 
 ## 🚀 Track capstone

@@ -279,6 +279,8 @@ Real-world servers people love to build (and ship to mcp.so):
 7. **`your-deploy-tool`** — kick off deploys, query status.
 8. **`design-tokens`** — expose your Figma/design-system tokens so UI agents pick correct colors.
 
+> 💵 **What people pay for:** companies pay for connectors to internal APIs (a read-first MCP server with auth, clear tool schemas, audit logs, tests, and docs) and for audits of third-party MCP servers before teams install them. Package your exercise server with those deliverables — secrets in env vars, HITL on writes, a demo video, and a README — and it becomes a sellable connector build or a paid audit add-on.
+
 ---
 
 ## 🎥 Watch

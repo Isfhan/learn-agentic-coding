@@ -73,6 +73,21 @@ Rationale: automation is 70% connectors (09–10), event triggers (11), orchestr
 - Track: time saved, error rate before/after, and exception rate (how often the human had to jump in).
 - Report in business terms: *"the workflow processes 200 invoices/week; humans review 15% of them instead of 100%."*
 
+### 4. What people pay for
+
+- **Workflow audit:** map one manual process (intake, invoices, onboarding, reporting) and quantify its time and error cost.
+- **Fixed-fee automation pilots:** inbox triage, document extraction, CRM updates, report digests — with HITL and a manual fallback.
+- **Maintenance retainers:** monitor runs, fix exceptions, and update prompts/connectors as tools change.
+- **Best niches:** clinics, law firms, real estate, agencies, ecommerce ops, and finance/ops teams already drowning in repetitive work.
+- **Proof that closes deals:** hours saved/week, error/exception rate, pilot-to-production checklist ([client-ready projects](../projects/practice-projects.md)).
+
+### 5. Interview questions to expect
+
+- Walk me through mapping an undocumented manual process and choosing what to automate first.
+- How do you handle exceptions and edge cases without blocking the whole workflow?
+- How do you integrate with a system that has no API?
+- Where do you place human approval gates, and how do you measure ROI?
+
 ---
 
 ## 🚀 Track capstone

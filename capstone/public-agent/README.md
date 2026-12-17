@@ -42,6 +42,53 @@ flowchart LR
 2. Demonstrate MCP interoperability with a live API.
 3. Demonstrate quality gates using evals.
 4. Demonstrate security controls (least privilege + blocked dangerous shell patterns).
+5. Produce evidence a hiring manager or client can verify: demo, eval results, threat model, and a one-page case study.
+
+## Paid-pilot variant (same pattern, real workflow)
+
+The sample uses Hacker News so it is safe to run publicly. To turn the capstone into paid work or a promotion case, keep the same architecture and swap the domain:
+
+1. **Pick one workflow with a baseline number:** "invoice processing takes 4 minutes per document" or "support triage takes 6 hours/day."
+2. **Replace the read-only HN tool with one scoped workflow tool** (inbox triage, document extraction, CRM enrichment, report digest, internal API connector). Keep it read-first, with HITL approval for any write action.
+3. **Write 10–20 evals from real examples** and record the pass rate before and after your change ([Step 14](../../steps/14-evals-testing.md)).
+4. **Add production guardrails:** least-privilege credentials, audit logs, approval gates, timeout/fallback behavior, and a documented way to disable the agent ([Step 15](../../steps/15-security-safety.md)).
+5. **Deliver a handover, not just a demo:** README, runbook, owner training, cost estimate, and the case study below.
+
+**Deliverables clients pay for:**
+
+- Working workflow + connector/server (small, tested, documented)
+- Eval report: pass rate, failure cases, and regression command
+- Threat model + working guardrails (hooks/approvals/audit logging)
+- Handover runbook: who owns it, how to run it, how to roll back/disable it
+- One-page case study + 60–90 second demo video
+
+## 📄 Case study template (portfolio + client)
+
+```markdown
+# [Workflow] automation for [team/company]
+
+**Problem:** One sentence on the manual workflow and who feels the pain.
+**Baseline:** Volume, time per task, error rate, or cost before the change.
+**What I built:** Agent + tools/MCP server + human approval step (keep it concrete).
+**Proof:** Eval pass rate (N cases), hours saved/week, error-rate change, demo link.
+**Security & guardrails:** Least-privilege access, HITL checkpoints, audit log, rollback/disable path.
+**Result & next step:** Measured outcome + the next workflow worth automating.
+```
+
+## ✅ Review rubric (would a hiring manager or client pay for this?)
+
+- [ ] Problem, user, and measurable outcome are obvious from the README.
+- [ ] A reviewer can run the demo from a clean checkout by following the README.
+- [ ] Eval suite exists (10+ cases), runs on two models, and results are recorded.
+- [ ] Threat model names assets, trust boundaries, threats, and controls.
+- [ ] HITL approval is required for destructive, irreversible, or external write actions.
+- [ ] Secrets are loaded from env vars; no tokens in tracked files.
+- [ ] Trade-offs are explained: model choice, context strategy, cost, failure modes.
+- [ ] Case study shows baseline → build → proof → result.
+
+## 📨 Three-line pitch (recruiter or client)
+
+> Hi [name] — I build [workflow] agents with evals and security guardrails. I recently shipped [case study link] that [measurable result, e.g., cut invoice processing from 4 min to 45 sec]. If [company/team] is dealing with [specific bottleneck], I'd be happy to walk through a one-workflow pilot in 15 minutes.
 
 ## Runbook
 
@@ -94,6 +141,7 @@ If provider API keys are unavailable, record that eval execution was skipped and
 - [x] Security/threat model
 - [x] Learning log
 - [ ] Evidence section with command output summaries or screenshots
+- [ ] One-page case study (paid-pilot variant template above)
 - [ ] Short reflection: what worked, what failed, and what you would improve next
 
 ## Evidence template

@@ -184,6 +184,8 @@ When a hook misbehaves, you need visibility. Tips:
 - Keep hook commands fast (<500ms). Slow hooks make the agent feel broken.
 - For prompt hooks, err on the side of allowing — false blocks are worse than false allows during development.
 
+> 💵 **What people pay for:** guardrails for unattended agents — format/lint/typecheck hooks, secret-scanning hooks, blocked destructive commands, and audit logs — plus event-driven workflows that start on a schedule or webhook. A tested hook suite is a concrete add-on to an automation pilot or retainer; deliver it with a documented kill switch and evidence that dangerous commands were blocked.
+
 ---
 
 ## 🎥 Watch

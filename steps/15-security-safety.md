@@ -158,6 +158,8 @@ OWASP maintains a **Top 10 for LLM Applications** (2026 edition, published Augus
 
 Bookmark: **[genai.owasp.org/llm-top-10](https://genai.owasp.org/llm-top-10/)**
 
+> 💵 **What people pay for:** an agent security review — threat model, least-privilege credentials, shell/MCP hooks, audit logs, incident runbook, and a 30-minute test session. Deliver it as a written report plus working hooks; repeat quarterly or after each big model/tool update.
+
 ---
 
 ## 🎥 Watch

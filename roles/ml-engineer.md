@@ -47,6 +47,22 @@ Sources: WEF Future of Jobs, LinkedIn/Indeed salary data (Dec 2026).
 
 ---
 
+## 💵 What people pay for
+
+- **RAG/retrieval pipelines:** ingestion, chunking, retrieval evals, citations, and access control for internal docs.
+- **Model serving & routing:** serve an open-weight model or route cheap vs. frontier models to cut cost/latency.
+- **Evaluation harnesses:** benchmark and quality suites for model or provider selection.
+- **Proof that closes deals:** latency/cost/quality comparison on your own eval set + deployment diagram.
+
+## 🎤 Interview questions to expect
+
+- How do you evaluate a RAG system end to end (retrieval vs. generation)?
+- When do you choose prompting, RAG, fine-tuning, or a smaller model?
+- How would you serve an open-weight model and monitor quality/cost?
+- What metrics matter for latency, throughput, and drift in production?
+
+---
+
 ## 🚀 Track capstone
 
 1. Do the [main capstone](../capstone/public-agent/README.md).

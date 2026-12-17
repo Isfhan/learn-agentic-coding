@@ -218,6 +218,8 @@ Before shipping an AI-assisted change to real users:
 - [ ] Rollback plan is clear: previous version, database recovery path, or feature flag.
 - [ ] Risky tools or deploy actions require HITL approval.
 
+> 💵 **Evals are sales proof:** a baseline pass rate vs. after, 10–20 representative cases, and a CI regression report are what let a client trust an agent after the demo. Offer a paid "eval + reliability sprint" to teams already using LLM features: build the eval set, run it on two models, fix regressions, and hand over the suite in git.
+
 ---
 
 ## 🎥 Watch

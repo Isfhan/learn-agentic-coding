@@ -48,6 +48,20 @@ The point is **literacy with teeth**: you should be able to review a spec, an ev
 - **Cost governance:** context engineering ([Step 13](../steps/13-context-engineering.md)) is also your budget lever.
 - **Risk ownership:** know when a feature needs human-in-the-loop ([Step 15](../steps/15-security-safety.md)).
 
+## 💵 What people pay for
+
+- **AI feature discovery + spec sprint:** turn a vague AI idea into a scoped spec with acceptance criteria, evals, and a rollout plan.
+- **Eval & risk review:** audit an AI feature's success metrics, failure modes, and human approval points.
+- **Vendor/tool selection:** compare models and tools with a weighted scorecard and a small pilot plan.
+- **Proof that closes deals:** a reviewable spec + eval plan + risk/rollback section ([capstone](../capstone/public-agent/README.md)).
+
+## 🎤 Interview questions to expect
+
+- How do you decide whether an AI feature should ship at all — or be killed early?
+- How do you turn "make it smarter" into measurable acceptance criteria and evals?
+- How do you handle hallucination risk, human review, and customer trust?
+- Walk through a rollout and rollback plan for an agentic feature.
+
 ---
 
 ## 🚀 Track capstone

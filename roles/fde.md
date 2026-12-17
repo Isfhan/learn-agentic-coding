@@ -75,6 +75,20 @@ Rationale: FDEs live in terminals and deploys (05), ship MCP connectors into cus
 - Instrument it from day one — "we improved X by 30%" needs a before/after number.
 - Write the handover: the customer's own team must run the system after you leave.
 
+### 4. What people pay for
+
+- **Deployment pilots:** take one workflow from demo to production inside the customer's systems, with a before/after metric and a handover doc.
+- **Integration builds:** MCP connectors, data plumbing, and approval/audit layers for legacy systems.
+- **Solution design workshops:** turn a vague "we want AI" ask into a scoped 2-week pilot with success criteria and a risk review.
+- **Proof that closes deals:** one real deployment case study with measured outcome, threat model, and a runbook the customer's team can own ([capstone](../capstone/public-agent/README.md)).
+
+### 5. Interview questions to expect
+
+- A customer says "we need AI" with no clear workflow — how do you find a scoped pilot?
+- Walk through deploying into a legacy or air-gapped environment with strict change windows.
+- How do you handle security review, PII, and least-privilege access?
+- An executive asks why the agent made a mistake — how do you explain it and remediate?
+
 ---
 
 ## 🚀 Track capstone

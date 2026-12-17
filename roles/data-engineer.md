@@ -48,6 +48,20 @@ Sources: SignalHire recruiter-search analysis, published salary surveys (Dec 202
 
 The [resources index](../resources/README.md) and [practice projects](../projects/practice-projects.md) point to community leads; pair them with a dedicated data-engineering course.
 
+## 💵 What people pay for
+
+- **RAG-ready data pipelines:** clean, chunk, embed, refresh, and permission docs/tickets/records for agents.
+- **Data quality automation:** dedupe, schema validation, freshness checks, and exception reports.
+- **Connectors:** databases, warehouses, and internal APIs exposed safely to agents via MCP or services.
+- **Proof that closes deals:** freshness/quality metrics, an architecture diagram, and a working query/agent demo.
+
+## 🎤 Interview questions to expect
+
+- How would you design ingestion for messy documents or tickets that an agent will retrieve from?
+- How do you handle data freshness, permissions, and PII in a RAG pipeline?
+- When should an agent query the warehouse directly vs. a precomputed retrieval index?
+- How do you backfill and validate data without breaking downstream consumers?
+
 ---
 
 ## 🚀 Track capstone

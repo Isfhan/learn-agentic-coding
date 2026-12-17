@@ -143,6 +143,8 @@ You already have most of the toolkit:
 
 **Not in the roadmap (and that's fine):** travel, customer politics, and saying "let me check" in a meeting without sweating. Those you learn on the job.
 
+**Productized FDE offer:** paid discovery → fixed-scope pilot → handover + support retainer. Bill for the outcome and the handover, not seat time; use the [client-ready project checklist](../projects/practice-projects.md) and the [FDE role track](../roles/fde.md) to scope the first engagement.
+
 ---
 
 ## 6. Buzzwords you'll hear (plain meanings)

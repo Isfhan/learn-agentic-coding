@@ -1,6 +1,8 @@
 # 🛠 Practice Projects — build your portfolio
 
 > Reading won't make you a pro. Shipping will. Pick 3–5 of these. Put each in its own repo. Tweet each one.
+>
+> Want to earn from your work? The **client-ready projects** section below lists real workflows businesses pay for, with buyers, deliverables, proof metrics, and a paid-pilot playbook.
 
 ---
 
@@ -159,6 +161,50 @@ Take 5 steps of this roadmap and make 5 YouTube videos (5–10 min each) in your
 
 ---
 
+## 💵 Client-ready projects (real workflows people pay for)
+
+These projects solve a measurable business problem. Build one as a portfolio piece, pitch it as a **paid pilot** to a small business or agency, or ship it inside your current employer. Each has a buyer, a deliverable, and a number that proves it worked.
+
+| Project | Who pays | What you deliver | Proof metric | Pricing shape |
+|---|---|---|---|---|
+| **Inbox triage + reply drafts** | SMBs, sales teams, agencies drowning in shared inboxes | Email/helpdesk connector + classification rules + draft replies + human-approval queue + audit log | Hours saved/week; response time; % drafts approved unchanged | Fixed-fee pilot, then monthly support |
+| **Document extraction → spreadsheet/ERP** | Accounting, logistics, clinics, legal ops | Invoice/PO/form parser + validation checks + human-review queue + export to Sheets/ERP | Docs processed/hour; error rate vs. manual baseline | Per-workflow pilot + maintenance |
+| **Lead qualification + CRM enrichment** | B2B sales teams, lead-gen agencies | Form/email intake + enrichment + scoring rubric + CRM update + weekly report | Qualified leads/week; speed-to-first-touch; meeting-booking lift | Setup fee + monthly retainer |
+| **Support knowledge agent (RAG over docs/tickets)** | SaaS support teams, local service businesses | Chunk/embed/retrieve pipeline + eval set + cited answers + escalation to a human | Deflection rate; accuracy on eval set; handle time | Pilot + usage/support plan |
+| **Internal API → MCP connector** | Companies whose tools agents can't reach | Read-first MCP server with auth, tool schemas, audit logs, tests, and README | Tasks automated; adoption; time saved per task | Fixed-price connector + change requests |
+| **Reporting / ops digest agent** | Agencies, finance/ops teams | Scheduled data pull + summary/digest + Slack/email delivery + approval step | Report prep time saved; data freshness; fewer missed items | Setup fee + monthly retainer |
+| **Agent reliability audit** | Teams already running agents in production | Eval suite + threat model + guardrail hooks + incident runbook + fix list | Eval pass rate before/after; regressions caught; unsafe actions blocked | One-off audit + quarterly retainer |
+
+### Turn any project into a paid pilot (one workflow, two weeks)
+
+1. **Pick one painful, repeatable workflow.** Use a number: "3 hours/day copying invoices" or "support replies take 6 hours/day." Avoid broad "AI transformation" pitches.
+2. **Interview 3 people who do the work today.** Map the current steps, tools, exception cases, and who approves risky actions.
+3. **Scope a 1–2 week fixed-fee pilot.** One workflow, one success metric, one human approval gate, and a manual fallback if the agent fails.
+4. **Write a short one-page agreement.** Include scope, data handling, access needed, success metric, fee, timeline, and what happens after the pilot. Get approval before touching real data or systems. (Use a contract/legal review for real clients; this is not legal advice.)
+5. **Build the proof in from day one.** Record the baseline, write 10–20 eval cases ([Step 14](../steps/14-evals-testing.md)), log tool calls, and add a threat model ([Step 15](../steps/15-security-safety.md)).
+6. **Deliver a handover, not a demo.** README, runbook, owner training, cost estimate, and how to disable the automation.
+7. **Convert the pilot.** Offer a second workflow or a monthly maintenance/support retainer for monitoring, eval updates, and prompt/model changes.
+
+### How to price without guessing
+
+- **Price by outcome, not hours.** If a workflow saves 10 hours/week for a team that bills $30/hour, that's ~$15K/year of capacity — a $2K–$5K pilot is often an easy business case. Adjust for your market and the client's size.
+- **Charge for the build and the risk.** You are delivering evals, security controls, and a fallback plan, not just a prompt.
+- **Use milestones.** For example: 50% to start, 50% on handover; or a fixed fee per delivered workflow.
+- **Do not quote before discovery.** Data access, legacy tools, and exception handling are where estimates double.
+- **Retainer after launch.** Model/prompt updates, eval monitoring, and small workflow changes are ongoing work.
+
+### Where to find first paid clients
+
+- **Your current employer or team.** The easiest first deployment: automate one internal workflow, measure the result, and use it as a case study or promotion evidence.
+- **Small businesses you already know.** Clinics, law firms, real-estate offices, agencies, ecommerce ops, local service businesses. Start with the workflow above that has a clear bottleneck.
+- **Communities and local networks.** Chamber/industry groups, Slack/Discord communities, alumni groups, and LinkedIn/X posts about a specific result you shipped.
+- **Open-source and agencies.** Maintainers may pay for integrations or hosting; agencies may subcontract narrow automation builds.
+- **Lead with proof, not "AI".** Share a 60-second demo of one workflow with before/after numbers, then ask for one narrow task to automate.
+
+> ⚠️ **Reality check:** sales and trust take longer than building. First income usually comes from people who already trust you (employer, client, network) and from a narrowly scoped workflow — not from a generic "AI agent" listing.
+
+---
+
 ## 📣 How to share (get that GitHub star / Twitter follow)
 
 When you publish, include:
@@ -170,6 +216,7 @@ When you publish, include:
 5. **Screenshots** in the README of the tool in action.
 6. **A tweet** announcing it with: problem → video → link → ask for feedback.
 7. **Cross-post** to r/LocalLLaMA (if local), r/ClaudeAI (if Claude-adjacent), r/cursor (the Grok Build community, formerly Cursor), dev.to.
+8. **A one-page case study** — problem, baseline, what you built, proof (evals/metrics), security guardrails, result, next step. Use the [capstone case-study template](../capstone/public-agent/README.md).
 
 ---
 

@@ -104,7 +104,8 @@ flowchart TD
 2. **Do the hands-on exercises.** Reading alone won't build skill — you must *ship*.
 3. **Keep a `learning-log.md`.** For every step, write 3 bullet points: *what I learned · what confused me · what I'll try next*.
 4. **Build in public.** Post your exercises on Twitter/X, LinkedIn, or GitHub. Teaching others greatly improves retention (how much you remember) and can help you find opportunities.
-5. **Contribute back.** Found a broken link or a better resource? [Open a PR](./CONTRIBUTING.md).
+5. **Turn projects into proof.** Pick a [client-ready project](./projects/practice-projects.md) or real workflow, measure a before/after number, add evals and a threat model, and write a one-page case study. The role tracks list what people pay for and the proof that closes deals.
+6. **Contribute back.** Found a broken link or a better resource? [Open a PR](./CONTRIBUTING.md).
 
 ---
 
@@ -118,7 +119,7 @@ The steps teach skills; the [**role tracks**](./roles/README.md) turn skills int
 - 🛡️ [**AgentOps / Reliability Engineer**](./roles/agentops.md) — $185K–$320K, the newest ops discipline
 - 🤖 [**ML Engineer (applied)**](./roles/ml-engineer.md) · 🧭 [**AI Product Manager**](./roles/ai-product-manager.md) · 🗄️ [**Data Engineer**](./roles/data-engineer.md) · 💬 [**Prompt Engineer (entry)**](./roles/prompt-engineer.md)
 
-Every track reuses the same 21 steps — you never learn something twice.
+Every track reuses the same 21 steps — you never learn something twice — and each role page ends with what people pay for, the proof that closes deals, interview questions to expect, and a portfolio capstone.
 
 ---
 
@@ -133,7 +134,7 @@ Every track reuses the same 21 steps — you never learn something twice.
 ├── steps/                   ← The 21 step files (00-19, including 13.5)
 ├── roles/                   ← 8 role tracks: learn the steps, then earn (AI Engineer, FDE, Automation, AgentOps, ML, AI PM, Data, Prompt)
 ├── resources/               ← Curated YouTube, GitHub, books, communities
-├── projects/                ← Hands-on portfolio projects
+├── projects/                ← Hands-on portfolio and client-ready paid-work projects
 ├── agents/                  ← Build-your-own-agent examples
 ├── mcp/                     ← Sample MCP servers
 ├── evals/                   ← Quality checks for agent behavior

@@ -74,11 +74,21 @@ Rule of thumb: for your portfolio, build one agent *without* a framework (Step 1
 - Start without a vector DB: a simple keyword/BM25 search over your docs is often enough.
 - Evaluate retrieval + generation separately (see [Step 14](../steps/14-evals-testing.md)).
 
-### 3. Interview prep
+### 3. What people pay for
+
+- **Agent workflow builds:** a production-ready agent for one business workflow (intake, triage, reporting, document extraction) with evals, HITL, and a handover.
+- **MCP connectors:** wrap a company's internal API/database for their coding or ops agents (read-first, audited, documented).
+- **Eval/reliability sprints:** add a 10–50 case eval suite and CI regression gate to an existing LLM app.
+- **Proof that closes deals:** public agent repo + eval pass rates + threat model + one-page case study ([capstone template](../capstone/public-agent/README.md)).
+
+### 4. Interview prep
 
 - Be ready to draw the agent loop ([Step 00](../steps/00-introduction.md)) on a whiteboard.
 - Have 3 evals that prove your portfolio agent works (a hiring manager asks for these in 2026).
 - Practice "context engineering" answers: what do you put in the context window and why ([Step 13](../steps/13-context-engineering.md)).
+- Design a 10-case eval suite for a feature and explain deterministic checks vs. LLM-as-judge ([Step 14](../steps/14-evals-testing.md)).
+- Debug a looping agent: what do you check first? (stop rules, tool errors, context bloat, repeated actions).
+- Threat-model a tool-using agent with MCP write access ([Step 15](../steps/15-security-safety.md)).
 
 ---
 

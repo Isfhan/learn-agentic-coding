@@ -78,6 +78,22 @@ Rationale: everything this role does is *governance of the agent loop* — rules
 - Reproduce first: the trace (every LLM/tool call) is your log. If you can't trace it, you can't debug it.
 - Roll back the **config**, not just the code: prompts and rules are versioned artifacts too (git).
 
+### 4. What people pay for
+
+- **Reliability audits:** eval suite, trace review, and a failure-mode report for a team already running agents in production.
+- **Observability/eval pipelines:** tracing, token/cost dashboards, and CI gates for prompts, rules, and tool changes.
+- **Incident runbooks & guardrails:** approval gates, kill switch, rollback, and on-call playbooks.
+- **Retainers:** monthly eval updates, regression triage, and cost reviews after model or tool changes.
+- **Proof that closes deals:** eval pass rate before/after, caught regressions, blocked unsafe actions, a demo trace, and a runbook.
+
+### 5. Interview questions to expect
+
+- An agent loops forever in production — what do you check first?
+- How would you gate prompt/model/tool changes in CI, and what triggers a rollback?
+- A trace shows a tool call that never returned — how do you diagnose and contain it?
+- How do you calculate and control cost per successful task?
+- What goes in an incident postmortem for an agent failure?
+
 ---
 
 ## 🚀 Track capstone

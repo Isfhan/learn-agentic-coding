@@ -66,6 +66,40 @@ flowchart TD
 
 ---
 
+## 💵 What people pay for (by role)
+
+Skills turn into income through four paths: a **salaried role**, a **contract/freelance pilot**, an **internal project** that earns a promotion, or a **productized service**. Each role page now includes role-specific paid offers and interview questions; use this table as the quick map.
+
+| Role | Common paid offers | Proof that closes the deal |
+|---|---|---|
+| **AI Engineer / Agent Developer** | Build an agent workflow, MCP connector, RAG app, or eval suite (contract or full-time) | Public agent + eval pass rates + one-page case study |
+| **Forward Deployed Engineer (FDE)** | Fixed-scope deployment pilot inside a customer's workflow; integration + MCP build; solution design | Before/after metric + handover doc + threat model |
+| **Automation Engineer** | Workflow audit + fixed-fee automation pilot (inbox, docs, CRM, reporting); support retainer | Hours saved, error/exception rate, HITL design |
+| **AgentOps / Reliability Engineer** | Eval/observability pipeline, reliability audit, incident runbooks; quarterly retainer | Eval regression demo, traces, incident simulation |
+| **ML Engineer (applied)** | RAG/serving/eval pipeline implementation; model routing and cost optimization | Benchmark/eval numbers + latency/cost comparison |
+| **AI Product Manager** | AI feature discovery + spec sprint, eval/risk review, vendor selection | Reviewable spec + eval plan + rollout/rollback plan |
+| **Data Engineer** | RAG-ready data pipeline, quality checks, API/warehouse connectors | Freshness/quality metrics + architecture diagram |
+| **Prompt Engineer** | Prompt/eval optimization sprint, agent QA, prompt library | Before/after eval table + versioned prompts |
+
+## 🧾 The 4 proof assets that get people paid
+
+1. **Working demo** — a 60–90 second video or live link that runs from a clean checkout.
+2. **Eval evidence** — pass rate on 10–20 real cases, before/after numbers, and a command to reproduce.
+3. **Security & fallback** — threat model, least-privilege access, HITL on risky actions, rollback/disable plan.
+4. **Case study** — one page: problem, baseline, what you built, proof, result, next step. [Template →](../capstone/public-agent/README.md)
+
+## 📨 Turning proof into interviews & clients
+
+- **Resume bullet formula:** Built [system] that [measurable outcome] — validated by [eval/test evidence], with [guardrail/security control]. Stack: [tools].
+  - *Example:* Built a document-extraction workflow that cut invoice processing from 4 minutes to 45 seconds per document, validated by 40 eval cases and a human-approval queue; stack: Python, FastAPI, Postgres.
+- **3-line outreach:** who you are + one specific result/case study + one narrow ask (15-minute call or permission to scope a one-workflow pilot).
+- **8-week search sprint:** each week — 5 targeted applications, 2 conversations with people doing the work, 1 public post/demo, and 1 portfolio improvement. Track responses and iterate on the pitch.
+- **Interview questions to prepare for (role-specific ones are on each role page):** draw the agent loop; choose context for a task and defend it; design evals and explain deterministic checks vs. LLM-as-judge; debug a failing/looping agent; threat-model a tool-using agent; explain model/cost trade-offs.
+- **Regional note:** salary figures in this repo are US-centric. Outside the US, benchmark local job boards and remote/contract rates; the fastest local path is often a paid automation pilot with a business you already know.
+- **First paid work usually comes from trust:** your current employer, an existing client, or a small business in your network — not a generic "AI agent" job post. Pick one workflow, measure it, and deliver a handover ([client-ready projects](../projects/practice-projects.md)).
+
+---
+
 ## 📈 Learn-and-earn principles
 
 - **Proof beats pedigree.** No PhD needed for most applied roles — build, test, and publish.

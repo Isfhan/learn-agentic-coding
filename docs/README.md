@@ -54,7 +54,8 @@ Then set the **publish directory** to `_site`.
 - **The big picture** — seven thesis cards
 - **Four phases** (Foundations · Operator · Extender · Architect) color-coded
 - **All 21 steps** rendered from a single JS array — easy to update
-- **Role tracks** — 8 in-demand 2026–2027 roles with per-step mappings
+- **Role tracks** — 8 in-demand 2026–2027 roles with per-step mappings, paid offers, proof assets, and interview questions
+- **What you'll build** — portfolio artifacts + client-ready workflow projects with proof metrics
 - **3-week plan** timeline
 - **What you'll build** — portfolio outputs
 - **Differentiators + final CTA + footer**

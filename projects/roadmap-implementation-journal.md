@@ -15,6 +15,6 @@
 
 ## Week 3 (Architect)
 
-- Added eval suite with 12 tests: `evals/promptfooconfig.yaml`.
+- Added eval suite with promptfoo tests: `evals/promptfooconfig.yaml` (18 cases).
 - Added threat model: `security/threat-model.md`.
 - Added build-your-own-agent implementation (~200 lines): `agents/roadmap_agent.py`.
