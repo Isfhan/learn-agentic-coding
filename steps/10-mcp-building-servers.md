@@ -25,48 +25,53 @@ Let's build a server that exposes one tool: `roll_dice(sides, count)`.
 mkdir mcp-dice && cd mcp-dice
 npm init -y
 npm pkg set type=module
-npm i @modelcontextprotocol/sdk zod
+npm i @modelcontextprotocol/server zod
 npm i -D typescript @types/node tsx
 npx tsc --init
 ```
 
-> **SDK version note (December 2026):** SDK **v2 is the stable release line**. TypeScript: split packages `@modelcontextprotocol/server`, `@modelcontextprotocol/client`, and `@modelcontextprotocol/core` (v2.5.0, Dec 2026 — adds opt-in OpenTelemetry tracing, configurable logging, stronger tool-result typing). Python: stable `mcp` 2.x, where `FastMCP` was renamed `MCPServer` (`from mcp.server import MCPServer`; the old `mcp.server.fastmcp` import is removed). v2 supports the stateless `2026-07-28` spec — no `initialize` handshake, protocol version carried per-request in `_meta` — and serves older 2025-era clients from the same server object. In TypeScript, `2026-07-28` is an explicit opt-in (`createMcpHandler` for HTTP, `serveStdio` for stdio); a hand-constructed `McpServer` still speaks the 2025-era protocol by default. The tutorial below uses the v1 API for clarity; v1 is in maintenance (critical fixes and security patches), so both APIs are valid to learn today — new servers should start on v2. See the [v2 docs](https://ts.sdk.modelcontextprotocol.io/v2/), the [Python v2 notes](https://py.sdk.modelcontextprotocol.io/whats-new), and the [TS SDK repo](https://github.com/modelcontextprotocol/typescript-sdk) for migration notes.
+> **SDK version note (December 2026):** the examples below use **SDK v2**, the stable release line. TypeScript v2 splits the old `@modelcontextprotocol/sdk` package into `@modelcontextprotocol/server` (servers), `@modelcontextprotocol/client` (clients), and `@modelcontextprotocol/core` (raw Zod schemas); v2.5.0 (Dec 2026) adds opt-in OpenTelemetry tracing, configurable logging, and stronger tool-result typing. Python `mcp` 2.x renamed `FastMCP` to `MCPServer` (`from mcp.server import MCPServer`). v2 supports the stateless `2026-07-28` spec — no `initialize` handshake, protocol version carried per-request in `_meta` — and serves older clients from the same server. `serveStdio()` and `createMcpHandler()` are the v2 entry points that serve `2026-07-28`. Migrating old code? Run `npx @modelcontextprotocol/codemod@latest v1-to-v2 .` — see the [v2 docs](https://ts.sdk.modelcontextprotocol.io/v2/) and [Python v2 notes](https://py.sdk.modelcontextprotocol.io/whats-new).
 
 ### `src/index.ts`
 
 ```typescript
-import { promises as fs } from "node:fs";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { z } from "zod";
+import { McpServer } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import * as z from "zod/v4";
 
-const server = new McpServer({
-  name: "dice",
-  version: "1.0.0",
-});
+function createServer(): McpServer {
+  const server = new McpServer({
+    name: "dice",
+    version: "1.0.0",
+  });
 
-server.tool(
-  "roll_dice",
-  "Roll N dice with S sides each. Returns the individual rolls and the sum.",
-  {
-    sides: z.number().int().min(2).max(1000).describe("Sides per die"),
-    count: z.number().int().min(1).max(100).describe("Number of dice"),
-  },
-  async ({ sides, count }) => {
-    const rolls = Array.from({ length: count }, () =>
-      Math.floor(Math.random() * sides) + 1
-    );
-    const sum = rolls.reduce((a, b) => a + b, 0);
-    return {
-      content: [
-        { type: "text", text: JSON.stringify({ rolls, sum }, null, 2) },
-      ],
-    };
-  }
-);
+  server.registerTool(
+    "roll_dice",
+    {
+      description: "Roll N dice with S sides each. Returns the individual rolls and the sum.",
+      inputSchema: z.object({
+        sides: z.number().int().min(2).max(1000).describe("Sides per die"),
+        count: z.number().int().min(1).max(100).describe("Number of dice"),
+      }),
+    },
+    async ({ sides, count }) => {
+      const rolls = Array.from({ length: count }, () =>
+        Math.floor(Math.random() * sides) + 1
+      );
+      const sum = rolls.reduce((a, b) => a + b, 0);
+      return {
+        content: [
+          { type: "text", text: JSON.stringify({ rolls, sum }, null, 2) },
+        ],
+      };
+    }
+  );
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
+  return server;
+}
+
+serveStdio(createServer);
+console.error("dice MCP server listening on stdio");
 ```
 
 ### Run it in dev
@@ -133,20 +138,27 @@ uvx --from . your-mcp-server
 
 ## 4. Adding resources
 
-Resources are read-only data the user or client can attach. Example: expose local markdown files.
+Resources are read-only data the user or client can attach. Inside `createServer()`, add a resource (add `import { promises as fs } from "node:fs";` at the top of the file) — this example exposes local markdown files:
 
 ```typescript
-server.resource(
+server.registerResource(
   "notes",
   "notes://local",
-  async () => {
+  {
+    title: "Local notes",
+    description: "Markdown notes from ./notes",
+    mimeType: "text/markdown",
+  },
+  async (uri) => {
     const files = await fs.readdir("./notes");
     return {
-      contents: files.map((f) => ({
-        uri: `notes://local/${f}`,
-        name: f,
-        mimeType: "text/markdown",
-      })),
+      contents: await Promise.all(
+        files.map(async (f) => ({
+          uri: `${uri.href}/${f}`,
+          mimeType: "text/markdown",
+          text: await fs.readFile(`./notes/${f}`, "utf8"),
+        }))
+      ),
     };
   }
 );
@@ -156,13 +168,15 @@ server.resource(
 
 ## 5. Adding prompts
 
-Prompts are pre-built templates users can insert.
+Prompts are pre-built templates users can insert. Inside `createServer()`, register one with `registerPrompt`:
 
 ```typescript
-server.prompt(
+server.registerPrompt(
   "summarize-notes",
-  "Summarize today's notes into a daily brief.",
-  { date: z.string().describe("YYYY-MM-DD") },
+  {
+    description: "Summarize today's notes into a daily brief.",
+    argsSchema: z.object({ date: z.string().describe("YYYY-MM-DD") }),
+  },
   async ({ date }) => ({
     messages: [{
       role: "user",
@@ -179,19 +193,17 @@ server.prompt(
 
 ## 6. Python version (identical architecture)
 
-> **On v2 Python:** `pip install mcp` now installs 2.x. Replace `from mcp.server.fastmcp import FastMCP` with `from mcp.server import MCPServer` and `mcp = MCPServer("dice")`; transport options move to `mcp.run(transport="streamable-http")`. The example below shows the v1 API for comparison.
-
 ```bash
-pip install mcp
+pip install "mcp[cli]"
 ```
 
 ### `server.py`
 
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 import random
 
-mcp = FastMCP("dice")
+mcp = MCPServer("dice")
 
 @mcp.tool()
 def roll_dice(sides: int, count: int) -> dict:
@@ -205,6 +217,8 @@ if __name__ == "__main__":
 
 ```bash
 python server.py
+# or run it under the Inspector:
+uv run mcp dev server.py
 # or from any MCP host:
 # "command": "python", "args": ["/abs/path/server.py"]
 ```

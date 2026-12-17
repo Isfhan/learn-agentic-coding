@@ -114,7 +114,7 @@ See `example.md`.
   "version": 1,
   "hooks": {
     "sessionStart": [{ "command": "git status --porcelain" }],
-    "afterFileEdit": [{ "command": "pnpm prettier --write \"$CURSOR_EDITED_FILE\" 2>/dev/null || true" }],
+    "afterFileEdit": [{ "command": "pnpm prettier --write \"$(jq -r .file_path)\" 2>/dev/null || true" }],
     "beforeShellExecution": [{
       "command": "node .cursor/hooks/block-dangerous-shell.js",
       "failClosed": true

@@ -121,7 +121,7 @@ Hooks run before/after agent events. Example uses:
   "version": 1,
   "hooks": {
     "afterFileEdit": [
-      { "command": "pnpm prettier --write \"$CURSOR_EDITED_FILE\"" }
+      { "command": "pnpm prettier --write \"$(jq -r .file_path)\"" }
     ],
     "sessionStart": [
       { "command": "git status --porcelain" }

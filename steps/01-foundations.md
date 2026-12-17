@@ -64,11 +64,11 @@ Examples of common limits in December 2026. Check current vendor docs before tre
 
 | Model family | Example models | Context window |
 |--------------|----------------|----------------|
-| OpenAI GPT-6.3 / GPT-6.2 | `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-luna` | ~1.05M API (Codex may cap defaults at 272K–500K) |
+| OpenAI GPT-6.3 / GPT-6.2 | `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6-luna` | ~1.05M API (Codex may cap defaults at 272K–500K) |
 | Anthropic Claude | `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | 1M (all current tiers; 128K max output) |
 | Google Gemini | `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen` | ~1M (1,048,576; 65K max output) |
 | xAI Grok | `grok-4.7` | 500K (200K+ prompts bill at a higher tier) |
-| Meta Muse | `muse-wonder-1.0`, `muse-ember-1.0`, `muse-spark-1.3` | 1M (Wonder · Ember · Spark Open) |
+| Meta Muse | `muse-wonder-1.0`, `muse-ember-1.0` | 1M (Wonder · Ember) |
 | Open weights (DeepSeek, Qwen, GLM, Kimi, MiniMax) | DeepSeek V4.1 Flash, Qwen4-35B-A3B, GLM-5.3, Kimi K3.1 Pro, MiniMax M4 | ~1M (recent releases) |
 
 > **2026 pricing shape:** budget tiers now cost roughly $0.10/$0.50 per million input/output tokens (GPT-6 Luna, Claude Haiku 5.5, Muse Ember), while frontier tiers sit around $8/$40 (GPT-6.3 Astra, Claude Fable 5.2). Routing easy tasks to cheap models is the default cost lever.
